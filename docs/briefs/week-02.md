@@ -1,0 +1,164 @@
+# Hafta 2 Brief — Java Core II: Functional + Modern Java + Spring'in temeli olan Java
+**Tarih:** 14–20 Aralık 2026 · **Süre:** hafta içi ~5 saat + haftasonu 8 saat
+
+## Bu haftanın sonunda
+- Stream, Optional ve record'u akıcı yazıyor olacaksın. Ekip kodunun büyük kısmı böyle görünüyor.
+- **Annotation, reflection ve dynamic proxy**'nin ne olduğunu bileceksin. Spring ve LangChain4j'nin "sihri" bunlar
+  (`docs/lessons/02-annotations-reflection-proxy.md`).
+- Uygulaman bir REST API sunuyor ve LangChain4j ile lokal LLM'e soru soruyor olacak.
+
+## Haftanın akışı
+| Oturum | Süre | Konu | Çıktı |
+|---|---|---|---|
+| 1 | 1,5 sa | Lambda, functional interface, Stream temelleri | Stream kata 1–8 |
+| 2 | 1,5 sa | Collectors, Optional, record, sealed, pattern matching, text block | Stream kata 9–15 + Discount kata |
+| 3 | 1,5 sa | Ders 02: annotation, reflection, dynamic proxy + concurrency | ProxyDemo'yu çalıştır ve dene |
+| Sınav | 30 dk | "Hafta 2 sınavı" | 5 soru + Hafta 1'den 2 soru |
+| Cmt | 4 sa | Stream refactor + REST API + controller testi | T2.1 – T2.3 |
+| Pzr | 4 sa | LangChain4j: `/chat` + "ilkel RAG" `/ask` | T2.4 – T2.6 + retro |
+
+---
+
+## Oturum 1 — Lambda, functional interface, Stream temelleri (1,5 sa)
+
+### Oku / izle (35 dk)
+- dev.java/learn → **"Lambda Expressions"** ve **"The Stream API"** (ilk bölümler)
+- **Effective Java:** Item 42 (anonymous class yerine lambda), 43 (method reference), 44 (standart functional interface'ler), 45 (stream'i ölçülü kullan)
+
+### Mentor notu
+**1. Lambda = tek metotlu bir interface'in implementasyonu.** Geçen hafta `ShippingPolicy`'yi lambda ile verebildin,
+çünkü `ShippingPolicy`'nin tek bir abstract metodu var. Yani bir *functional interface*.
+Java'nın hazır olanları: `Function<T,R>` (T → R), `Predicate<T>` (T → boolean), `Supplier<T>` (() → T), `Consumer<T>` (T → void).
+
+**2. TypeScript köprüsü**
+| TypeScript | Java |
+|---|---|
+| `arr.filter(p => p.stock > 0)` | `list.stream().filter(p -> p.stock() > 0).toList()` |
+| `arr.map(p => p.name)` | `.map(Product::name)` (method reference) |
+| `arr.reduce((a, b) => a + b, 0)` | `.reduce(BigDecimal.ZERO, BigDecimal::add)` |
+| `arr.find(...)` | `.filter(...).findFirst()` → `Optional` |
+| `arr.some(...)` / `arr.every(...)` | `.anyMatch(...)` / `.allMatch(...)` |
+| `arr.flatMap(p => p.tags)` | `.flatMap(p -> p.tags().stream())` |
+
+**3. Stream lazy'dir.** `filter` ve `map` (intermediate) terminal bir operasyon (`toList`, `count`, `reduce`) gelene kadar
+**hiç çalışmaz**. Bu sayede `filter → findFirst` ilk eşleşmede durur, tüm listeyi gezmez.
+
+### Yaz: Stream kata 1–8 (45 dk)
+`katas/week02-streams` → `StreamKata.java`. İlk 3 metotta TypeScript ipucu var.
+
+---
+
+## Oturum 2 — Collectors, Optional, record, sealed, pattern matching (1,5 sa)
+
+### Oku / izle (30 dk)
+- dev.java/learn → **"Records"**, **"Pattern Matching"** ve Stream API'nin Collectors kısmı
+- **Effective Java:** Item 46 (stream'de yan etkisiz fonksiyonlar), Item 55 (Optional'ı ölçülü dön)
+
+### Mentor notu
+**1. Collectors cheat sheet:** `groupingBy(f)` → `Map<K, List<V>>` · `groupingBy(f, counting())` → `Map<K, Long>` ·
+`partitioningBy(pred)` → `Map<Boolean, List<V>>` · `toMap(k, v, merge)` · `joining(", ")`
+
+**2. Optional kuralları:** Dönüş tipi olarak kullan. Field ya da parametre olarak kullanma.
+`opt.get()` yerine `orElse`, `orElseThrow`, `map` ve `ifPresent` kullan.
+
+**3. Record:** `record Product(String id, ...)` canonical constructor, accessor (`id()`), `equals`/`hashCode`/`toString` üretir.
+Validation için **compact constructor** kullanılır. Record'un `equals`'ı **tüm alanları** karşılaştırır.
+Bu, haftasonundaki ADR sorusunun ta kendisi.
+
+**4. Sealed + switch = TypeScript discriminated union.** Derleyici tüm alt tipleri bildiği için `switch`'te
+bir case'i unutursan kod derlenmez. `default` yazma, bu korumayı kaybedersin.
+
+**5. Text block:** `"""` ile çok satırlı string. Prompt şablonları için ideal, haftasonu kullanacaksın.
+
+### Yaz: Stream kata 9–15 + Discount kata (50 dk)
+
+---
+
+## Oturum 3 — Annotation, reflection, dynamic proxy, concurrency (1,5 sa)
+
+### Oku (45 dk)
+- 📖 **Ders 02:** `docs/lessons/02-annotations-reflection-proxy.md`. Bu haftanın en önemli dokümanı.
+- dev.java/learn → **"Virtual Threads"** (15 dk, fikir düzeyinde)
+- **Effective Java:** Item 39 (naming pattern yerine annotation), Item 65 (reflection yerine interface)
+
+### Mentor notu
+**1. Virtual threads:** LLM çağrısı saniyeler sürer ve thread bu sürede sadece bekler (I/O-bound).
+Virtual thread'ler bekleyen binlerce işi ucuza çalıştırır. CPU-bound işleri ise hızlandırmaz.
+Spring Boot'ta tek satırla açılıyor: `spring.threads.virtual.enabled: true`.
+
+**2. Spring bean'leri singleton'dır:** Tüm istekler aynı service nesnesini paylaşır. Service'te mutable bir instance alanı
+(ör. `private List<String> lastResults`) varsa iki istek birbirinin verisini bozar. Geçen haftaki immutability burada işe yarıyor.
+
+### Dene: ProxyDemo (30 dk)
+`docs/lessons/examples/ProxyDemo.java`'yı çalıştır (`java ProxyDemo.java`) ve dosyanın başındaki 3 deneyi yap.
+Bu 40 satır, Pazar günü kullanacağın LangChain4j `AiServices`'in özü.
+
+---
+
+## Sınav (Cuma) — "Hafta 2 sınavı"
+1. Lambda aslında nedir? `ShippingPolicy`'yi neden lambda ile verebildin?
+2. Stream neden lazy? Intermediate ve terminal operasyon farkı ne?
+3. Optional ne için var, nerede kullanılmamalı?
+4. Annotation tek başına bir şey yapar mı? Spring bir `@Service` sınıfını nasıl bulup oluşturur?
+5. Sadece interface yazdığın halde LangChain4j sana nasıl çalışan bir nesne verebiliyor?
+- \+ Hafta 1'den 2 soru
+
+---
+
+## Haftasonu projesi: REST API + ilk LLM entegrasyonu
+
+### Cumartesi (4 sa)
+
+**T2.1 [Must] Stream refactor (1 sa)**
+- `ProductService` ve `CsvProductLoader`'daki döngüleri stream'e çevir (`reader.lines()` işine yarayabilir)
+- **Testler değişmeden yeşil kalmalı.** Refactor'da güvenlik ağı böyle çalışır, bunu zaten biliyorsun.
+- Hangi metot stream'le daha okunaklı oldu, hangisi olmadı? LEARNING_LOG'a yaz.
+
+**T2.2 [Must] REST API (2 sa)**
+- `product/ProductController` (`@RestController`):
+  - `GET /products` (opsiyonel `?q=` ve `?category=` parametreleri, `@RequestParam(required = false)`)
+  - `GET /products/{id}` (`@PathVariable`). Ürün yoksa **404**: şimdilik `ProductNotFoundException`'a
+    `@ResponseStatus(HttpStatus.NOT_FOUND)` ekle (Hafta 3'te `@ControllerAdvice` ile düzgün hata gövdesi yapacağız)
+- **Entity'yi dışarı açma:** `ProductResponse` adında bir **record** DTO oluştur ve controller onu dönsün.
+  Neden? Entity değişince API sözleşmen bozulmasın diye.
+- ✅ `curl localhost:8080/products?category=sports` ve `curl -i localhost:8080/products/P999` (404)
+
+**T2.3 [Should] Controller testi (1 sa)** — senin alanın, Java tarafı
+- `@WebMvcTest(ProductController.class)` + `MockMvc`. `ProductService`'i `@MockitoBean` ile mock'la.
+- 200, 404 ve query parametresi senaryoları. RestAssured'dan bildiğin her şeyin MockMvc karşılığı var.
+
+### Pazar (4 sa)
+
+**T2.4 [Must] LangChain4j + Ollama: `POST /chat` (2 sa)**
+1. **Bağımlılıklar ve config'i Claude'la birlikte ekle** ("LangChain4j ve Ollama bağımlılıklarını ekleyelim" de).
+   Spring Boot 4.2 ile uyumlu versiyonu birlikte kontrol edeceğiz, bu kısımla tek başına uğraşma.
+2. Sen yaz: `assistant/ShopAssistant` interface'i, `@SystemMessage` ile persona ("Sen bir e-ticaret asistanısın...")
+3. Sen yaz: `assistant/ChatController`: `POST /chat`, istek `ChatRequest(String message)`, cevap `ChatResponse(String answer)`, ikisi de **record**
+- ✅ `curl -X POST localhost:8080/chat -H 'Content-Type: application/json' -d '{"message":"Merhaba"}'` cevap veriyor
+- 🔍 Debugger'da enjekte edilen `ShopAssistant` nesnesinin gerçek sınıfına bak. Ders 02'de ne görmüştün?
+
+**T2.5 [Should] "İlkel RAG": `POST /ask` (1,5 sa)**
+- **Text block** ile bir prompt şablonu yaz: kuralları ("sadece verilen ürün bilgilerine dayan, bilmiyorsan söyle"),
+  **tüm kataloğu** metin olarak ve kullanıcının sorusunu içersin.
+- "Kamp için ne önerirsin?", "En ucuz elektronik ürün hangisi?" gibi sorularla dene. Cevap süresini ölç.
+- LEARNING_LOG'a cevapla: 16 ürünle çalıştı. **100.000 ürün olsaydı ne olurdu?** (context window, maliyet, gecikme, alakasız bilgi)
+  Bu cevap Hafta 4'teki gerçek RAG'in gerekçesi olacak.
+
+**T2.6 [Could] Virtual threads:** `application.yml`'da aç, 3 `/ask` isteğini paralel gönder, farkı gözlemle.
+
+**ADR-0001 (İngilizce):** "Should `Product` be a record or a class?" Elinde artık `ProductResponse` record'u var,
+entity ile DTO'nun farklı ihtiyaçları üzerinden kararını yaz. `docs/adr/0001-product-record-or-class.md`
+
+**Retro:** LEARNING_LOG, `docs/java-core-map.md` Bölüm 7–11, ilerleme tablosu. Commit + push, "Hafta 2 review".
+
+## İş köprüsü
+- Ekip kodunda annotation'lara bak: hangileri Spring'in, hangileri LangChain4j'nin, var mı ekibin kendi yazdığı?
+- LangChain4j interface'lerini bul (`@SystemMessage`, `@UserMessage` gibi). Arkasında ne çalıştığını artık anlatabilir misin?
+
+## Bitti tanımı
+- [ ] `katas/week02-streams`: 22 test yeşil
+- [ ] Sınav geçildi
+- [ ] T2.1, T2.2, T2.4 (Must) tamam, tüm `app` testleri yeşil
+- [ ] Ders 02 okundu, ProxyDemo denendi
+- [ ] ADR-0001 yazıldı
+- [ ] LEARNING_LOG ve ilerleme tablosu güncel

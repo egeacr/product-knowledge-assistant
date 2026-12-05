@@ -1,0 +1,17 @@
+id;name;category;price;stock;rating;description
+P001;Wireless Headphones;ELECTRONICS;1500.00;10;4.5;Over-ear Bluetooth 5.3 headphones with active noise cancelling and 30 hours of battery life. Foldable design with a carrying case. Good for commuting and long flights.
+P002;Smart Watch;ELECTRONICS;3200.00;0;4.2;Water-resistant smart watch with heart rate, sleep and GPS tracking. Works with Android and iOS. Battery lasts up to 7 days.
+P003;Mechanical Keyboard;ELECTRONICS;2100.00;5;4.8;Compact 75% mechanical keyboard with hot-swappable brown switches and RGB backlight. USB-C and Bluetooth connection. Popular with developers and gamers.
+P004;Portable Power Bank;ELECTRONICS;650.00;30;4.3;20000 mAh power bank with 65W USB-C fast charging. Can charge a laptop once or a phone up to four times. Allowed in airplane cabin luggage.
+P005;Laptop Bag;ACCESSORIES;450.00;25;4.0;Water-repellent laptop bag for laptops up to 15.6 inches. Padded compartment, front pocket for chargers and a luggage strap for travel.
+P006;Insulated Thermos;ACCESSORIES;600.00;40;4.3;750 ml stainless steel thermos that keeps drinks hot for 12 hours and cold for 24 hours. Leak-proof lid with a built-in cup. Ideal for camping and hiking.
+P007;Travel Backpack;ACCESSORIES;1250.00;8;4.6;35 liter cabin-size travel backpack with a laptop sleeve, hidden anti-theft pocket and rain cover. Opens like a suitcase for easy packing.
+P008;Sunglasses;ACCESSORIES;900.00;0;4.1;Polarized sunglasses with UV400 protection and a lightweight frame. Comes with a hard case and cleaning cloth.
+P009;Running Shoes;SPORTS;1800.00;12;4.6;Lightweight running shoes with a cushioned sole for road running. Breathable mesh upper. Available in sizes 38 to 46.
+P010;Yoga Mat;SPORTS;350.00;0;4.1;6 mm non-slip yoga mat made of TPE. Light and easy to carry with a strap. Suitable for yoga, pilates and home workouts.
+P011;Camping Tent;SPORTS;4200.00;3;4.4;Waterproof 3-person dome tent that sets up in about 10 minutes. Includes a rainfly, stakes and a carry bag. Weighs 3.2 kg, suitable for three-season camping.
+P012;Adjustable Dumbbells;SPORTS;2750.00;6;4.7;Pair of adjustable dumbbells from 2 to 24 kg each with a quick dial system. Replaces 15 pairs of dumbbells and saves space at home.
+P013;Sleeping Bag;SPORTS;1100.00;14;4.2;Mummy-style sleeping bag with a comfort temperature of 5 degrees Celsius. Compresses into a small stuff sack. Good companion for the camping tent.
+P014;Espresso Machine;HOME;5400.00;4;4.5;Semi-automatic espresso machine with a 15 bar pump and a steam wand for milk foam. Removable 1.5 liter water tank. Makes espresso, cappuccino and latte.
+P015;Air Fryer;HOME;2300.00;18;4.4;5.5 liter air fryer with 8 preset programs and a dishwasher-safe basket. Cooks with up to 80 percent less oil than deep frying.
+P016;Desk Lamp;HOME;480.00;22;4.0;LED desk lamp with 5 brightness levels and 3 color temperatures. USB charging port in the base. Low eye strain for long working sessions.
