@@ -22,6 +22,17 @@
 Her oturum aynı sırayla ilerliyor: **Oku/izle (30–40 dk) → Mentor notunu oku → Kata'yı yaz → Kontrol sorularını kendine sor.**
 Bir kontrol sorusunu cevaplayamıyorsan bir sonraki oturuma geçmeden Claude'a sor.
 
+### 📖 "Oku" adımı nasıl yapılır?
+**dev.java**, Java'nın resmi ve ücretsiz öğrenme sitesi (Oracle'ın Java ekibi hazırlıyor, İngilizce).
+Brief'lerde her oturum için hangi sayfaların okunacağı link, süre ve "neye odaklan" notuyla yazıyor. Her sayfada:
+1. Linki aç, önce başlıklara göz gezdir.
+2. Bildiğin kısmı hızlı geç. ⭐ işaretli konuları dikkatle oku.
+3. İlginç bir kod örneği görünce **JShell**'de dene. JShell, Java kodunu proje açmadan tek satır tek satır
+   çalıştırmanı sağlar: terminalde `jshell` yaz (JDK ile gelir) ya da IntelliJ → *Tools → JShell Console*.
+   Örneğin şunu dene: `Integer a = 1000, b = 1000;` ve sonra `a == b`
+4. Tablodaki süreyi aşma. Amaç ezberlemek değil hatırlamak. Mentor notu ve kata zaten pekiştirecek.
+5. Anlamadığın bir paragraf olursa Claude'a yapıştır: "Bunu Türkçe ve TypeScript karşılığıyla anlat".
+
 ---
 
 ## Oturum 0 — Kurulum (45 dk)
@@ -43,8 +54,25 @@ Proje klasörü hazır, sıfırdan bir şey açmana gerek yok. Klasörde ne nere
 
 ## Oturum 1 — Dil temelleri, OOP, equals/hashCode, immutability (1,5 sa)
 
-### Oku / izle (35 dk)
-- dev.java/learn → **"Classes and Objects"** ve **"Numbers and Strings"** bölümleri (göz gezdir, bildiğin yeri hızlı geç)
+### Oku / izle (~40 dk)
+**Classes and Objects** (dev.java → Object Oriented-Programming altında):
+| Sayfa | Süre | Neye odaklan |
+|---|---|---|
+| [Creating Classes](https://dev.java/learn/language/oop/classes-objects/creating-classes/) | 5 dk | Field tanımlama, access modifier'lar (`private`, `public`) |
+| [Defining Methods](https://dev.java/learn/language/oop/classes-objects/defining-methods/) | 3 dk | Göz gezdir. Overloading |
+| [Providing Constructors for your Classes](https://dev.java/learn/language/oop/classes-objects/defining-constructors/) | 5 dk | Constructor yazmazsan ne olur (default constructor) |
+| [Calling Methods and Constructors](https://dev.java/learn/language/oop/classes-objects/calling-methods-constructors/) | 5 dk | ⭐ Parametre geçişi: Java her zaman **pass-by-value**. Nesne geçince ne kopyalanıyor? |
+| [Creating and Using Objects](https://dev.java/learn/language/oop/classes-objects/creating-objects/) | 3 dk | Garbage collector kısmı |
+| [More on Classes](https://dev.java/learn/language/oop/classes-objects/more-on-classes/) | 10 dk | ⭐ `this`, access control, **`static`** (class member) ve `final` |
+
+**Numbers and Strings** (dev.java → Language Basics altında):
+| Sayfa | Süre | Neye odaklan |
+|---|---|---|
+| [Strings](https://dev.java/learn/language/constructs/numbers-strings/strings/) | 5 dk | ⭐ String immutable. `==` ile `equals` farkı |
+| [String Builders](https://dev.java/learn/language/constructs/numbers-strings/string-builders/) | 2 dk | Döngüde String birleştirirken neden StringBuilder |
+| [Autoboxing and Unboxing](https://dev.java/learn/language/constructs/numbers-strings/autoboxing/) | 3 dk | ⭐ `int` ↔ `Integer` dönüşümü, `null` unboxing → NPE |
+
+Atla: "Numbers" ve "Characters" sayfaları (bu proje için gerekmiyor, BigDecimal'i mentor notu anlatıyor).
 - **Effective Java:** Item 10 (equals sözleşmesi), Item 11 (hashCode), Item 17 (immutability)
 - Video tercih edersen YouTube'da "Coding with John" kanalının *equals and hashCode* ve *immutable class* videoları
 
@@ -88,8 +116,19 @@ Sıra: alanlar + constructor → `of`/`zero` → `add`/`multiply` → `equals`/`
 
 ## Oturum 2 — Interface, polymorphism, composition, enum, Collections (1,5 sa)
 
-### Oku / izle (35 dk)
-- dev.java/learn → **"Interfaces"**, **"Inheritance"** ve **"The Collections Framework"** (List, Set, Map kısımları)
+### Oku / izle (~40 dk)
+| Sayfa | Süre | Neye odaklan |
+|---|---|---|
+| [Interfaces](https://dev.java/learn/language/oop/interfaces/defining-interfaces/) + [Implementing an Interface](https://dev.java/learn/language/oop/interfaces/examples/) | 5 dk | Göz gezdir. Default method |
+| [Using an Interface as a Type](https://dev.java/learn/language/oop/interfaces/interfaces-as-a-type/) | 3 dk | ⭐ "Programming to an interface": `Cart`'ın `ShippingPolicy` almasının sebebi |
+| [Polymorphism](https://dev.java/learn/language/oop/inheritance/polymorphism/) | 5 dk | ⭐ Derleme zamanı tipi ile çalışma zamanı tipi farkı |
+| [Object as a Superclass](https://dev.java/learn/language/oop/inheritance/objects/) | 7 dk | ⭐ `equals`, `hashCode`, `toString`. Oturum 1 ile bağla |
+| [Abstract Methods and Classes](https://dev.java/learn/language/oop/inheritance/abstract-classes/) | 5 dk | Abstract class ile interface arasındaki fark |
+| [Nested Classes](https://dev.java/learn/language/oop/classes-objects/nested-classes/) | 5 dk | Static nested class (Cart'taki satır sınıfı için) |
+| [Enums](https://dev.java/learn/language/oop/classes-objects/enums/) | 3 dk | Enum'a alan ve metot eklemek |
+| [The Collections Framework](https://dev.java/learn/api/collections-and-streams/collections-framework/) | 10 dk | ⭐ List, Set ve Map ile implementasyonları. Stream kısmını atla (Hafta 2) |
+
+Atla: [Inheritance](https://dev.java/learn/language/oop/inheritance/what-is-inheritance/) ve [Overriding and Hiding Methods](https://dev.java/learn/language/oop/inheritance/overriding/). Kalıtımı zaten biliyorsun, vaktin kalırsa göz gezdir.
 - **Effective Java:** Item 18 (composition over inheritance), Item 20 (interface > abstract class), Item 64 (nesnelere interface'leri üzerinden referans ver)
 
 ### Mentor notu
@@ -134,8 +173,11 @@ Testler: `ShippingTest` (2) + `CartTest` (9).
 
 ## Oturum 3 — Generics + Exceptions (1,25 sa)
 
-### Oku / izle (30 dk)
-- dev.java/learn → **"Generics"** ve **"Exceptions"** bölümleri
+### Oku / izle (~30 dk)
+| Sayfa | Süre | Neye odaklan |
+|---|---|---|
+| [Generics](https://dev.java/learn/language/fp/generics/) | 15 dk | ⭐ Bounded type (`<T extends ...>`), wildcard (`? extends` / `? super`), type erasure |
+| [Exceptions](https://dev.java/learn/language/annotations-exceptions/exceptions/) | 15 dk | ⭐ Checked ile unchecked farkı, try-with-resources, exception zincirleme (cause) |
 - **Effective Java:** Item 26 (raw type kullanma), Item 31 (bounded wildcard / PECS), Item 9 (try-with-resources),
   Item 70 (checked vs runtime), Item 73 (soyutlamaya uygun exception), Item 77 (exception'ı yutma)
 

@@ -21,8 +21,12 @@
 
 ## Oturum 1 — Lambda, functional interface, Stream temelleri (1,5 sa)
 
-### Oku / izle (35 dk)
-- dev.java/learn → **"Lambda Expressions"** ve **"The Stream API"** (ilk bölümler)
+### Oku / izle (~40 dk)
+| Sayfa | Süre | Neye odaklan |
+|---|---|---|
+| [When to Use Nested Classes, Local Classes, Anonymous Classes, and Lambda Expressions](https://dev.java/learn/language/oop/classes-objects/design-best-practices/) | 5 dk | Anonymous class'tan lambda'ya geçiş. Geçen haftaki `CsvProductLoaderTest`'teki anonymous class'ı hatırla |
+| [Lambda Expressions](https://dev.java/learn/language/fp/lambdas/) | 15 dk | ⭐ Functional interface, method reference |
+| [The Stream API](https://dev.java/learn/api/collections-and-streams/streams/) | 20 dk | ⭐ İlk kısımlar: filter/map/reduce, intermediate ve terminal operasyonlar. Collectors kısmı Oturum 2'de |
 - **Effective Java:** Item 42 (anonymous class yerine lambda), 43 (method reference), 44 (standart functional interface'ler), 45 (stream'i ölçülü kullan)
 
 ### Mentor notu
@@ -50,8 +54,12 @@ Java'nın hazır olanları: `Function<T,R>` (T → R), `Predicate<T>` (T → boo
 
 ## Oturum 2 — Collectors, Optional, record, sealed, pattern matching (1,5 sa)
 
-### Oku / izle (30 dk)
-- dev.java/learn → **"Records"**, **"Pattern Matching"** ve Stream API'nin Collectors kısmı
+### Oku / izle (~30 dk)
+| Sayfa | Süre | Neye odaklan |
+|---|---|---|
+| [The Stream API](https://dev.java/learn/api/collections-and-streams/streams/) (devamı) | 10 dk | ⭐ Collectors: `groupingBy`, `partitioningBy`, `toMap`, `joining` |
+| [Using Records to Model Immutable Data](https://dev.java/learn/language/oop/records/) | 10 dk | ⭐ Compact constructor (validation buraya), record'a neler eklenemez |
+| [Using Pattern Matching](https://dev.java/learn/language/fp/pattern-matching/) | 10 dk | `instanceof` ve `switch` ile pattern matching, record pattern |
 - **Effective Java:** Item 46 (stream'de yan etkisiz fonksiyonlar), Item 55 (Optional'ı ölçülü dön)
 
 ### Mentor notu
@@ -78,7 +86,8 @@ bir case'i unutursan kod derlenmez. `default` yazma, bu korumayı kaybedersin.
 
 ### Oku (45 dk)
 - 📖 **Ders 02:** `docs/lessons/02-annotations-reflection-proxy.md`. Bu haftanın en önemli dokümanı.
-- dev.java/learn → **"Virtual Threads"** (15 dk, fikir düzeyinde)
+- [Virtual Threads](https://dev.java/learn/api/virtual-threads/) (15 dk): sadece ilk kısımlar, fikir düzeyinde
+- Opsiyonel pekiştirme (Ders 02'den sonra): [Annotations](https://dev.java/learn/language/annotations-exceptions/annotations/), [Introduction to Java Reflection](https://dev.java/learn/api/reflection-method-handles/introduction_to_java_reflection/)
 - **Effective Java:** Item 39 (naming pattern yerine annotation), Item 65 (reflection yerine interface)
 
 ### Mentor notu
@@ -110,6 +119,7 @@ Bu 40 satır, Pazar günü kullanacağın LangChain4j `AiServices`'in özü.
 ### Cumartesi (4 sa)
 
 **T2.1 [Must] Stream refactor (1 sa)**
+- Başlamadan önce 10 dk: [Refactoring from the Imperative to the Functional Style](https://dev.java/learn/language/fp/refactoring-to-functional-style/). Yapacağın işin ta kendisi.
 - `ProductService` ve `CsvProductLoader`'daki döngüleri stream'e çevir (`reader.lines()` işine yarayabilir)
 - **Testler değişmeden yeşil kalmalı.** Refactor'da güvenlik ağı böyle çalışır, bunu zaten biliyorsun.
 - Hangi metot stream'le daha okunaklı oldu, hangisi olmadı? LEARNING_LOG'a yaz.

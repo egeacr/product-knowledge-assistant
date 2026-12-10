@@ -9,8 +9,7 @@ package kata.week01.money;
 public class CurrencyMismatchException extends RuntimeException {
 
     public CurrencyMismatchException(String expected, String actual) {
-        // TODO: build a meaningful message. The test expects exactly:
-        //  "Currency mismatch: expected TRY but was EUR"
-        super("TODO");
+
+        super("Currency mismatch: expected %s but was %s".formatted(expected,actual));
     }
 }

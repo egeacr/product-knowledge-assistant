@@ -1,6 +1,8 @@
 package kata.week01.money;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Objects;
 
 /**
  * Part 1 — An immutable value object for money.
@@ -21,6 +23,9 @@ import java.math.BigDecimal;
 public final class Money implements Comparable<Money> {
 
     // TODO: add the fields (amount, currency).
+    private final BigDecimal amount;
+    private final String currency;
+
 
     /**
      * Rules:
@@ -33,25 +38,34 @@ public final class Money implements Comparable<Money> {
      * </ul>
      */
     public Money(BigDecimal amount, String currency) {
-        throw new UnsupportedOperationException("TODO: Money constructor");
+        Objects.requireNonNull(amount);
+        Objects.requireNonNull(currency);
+        if(amount.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Amount must not be negative");
+        }
+        if (!currency.matches("[A-Z]{3}")) {
+            throw new IllegalArgumentException("Currency must be 3 uppercase letters");
+        }
+        this.amount = amount.setScale(2, RoundingMode.HALF_UP);
+        this.currency = currency;
     }
 
     /** Convenience factory: {@code Money.of("10.50", "TRY")}. */
     public static Money of(String amount, String currency) {
-        throw new UnsupportedOperationException("TODO: of");
+       return new Money(new BigDecimal(amount), currency);
     }
 
     /** {@code 0.00} in the given currency. */
     public static Money zero(String currency) {
-        throw new UnsupportedOperationException("TODO: zero");
+        return new Money(new BigDecimal(0), currency);
     }
 
     public BigDecimal amount() {
-        throw new UnsupportedOperationException("TODO: amount");
+        return amount;
     }
 
     public String currency() {
-        throw new UnsupportedOperationException("TODO: currency");
+        return currency;
     }
 
     /**
@@ -59,17 +73,26 @@ public final class Money implements Comparable<Money> {
      * Different currencies → {@link CurrencyMismatchException} (expected = this currency, actual = other currency).
      */
     public Money add(Money other) {
-        throw new UnsupportedOperationException("TODO: add");
+        if(!this.currency.equals(other.currency)){
+            throw new CurrencyMismatchException(this.currency, other.currency);
+        }
+        BigDecimal sum = this.amount.add(other.amount);
+        return new Money(sum, this.currency );
     }
 
     /** Returns a NEW Money: amount × quantity. Negative quantity → {@link IllegalArgumentException}. */
     public Money multiply(int quantity) {
-        throw new UnsupportedOperationException("TODO: multiply");
+        if(quantity<0){
+            throw new IllegalArgumentException();
+        }
+        BigDecimal newQuantity = new BigDecimal(quantity);
+        BigDecimal newAmount = this.amount.multiply(newQuantity);
+        return new Money(newAmount, this.currency);
     }
 
     /** Different currencies → {@link CurrencyMismatchException}. */
     public boolean isGreaterThan(Money other) {
-        throw new UnsupportedOperationException("TODO: isGreaterThan");
+        return compareTo(other) > 0 ;
     }
 
     /**
@@ -78,10 +101,30 @@ public final class Money implements Comparable<Money> {
      */
     @Override
     public int compareTo(Money other) {
-        throw new UnsupportedOperationException("TODO: compareTo");
+        if(!this.currency.equals(other.currency)){
+            throw new CurrencyMismatchException(this.currency, other.currency);
+        }
+        return this.amount.compareTo(other.amount);
     }
 
     // TODO: override equals, hashCode and toString.
     //  - equals/hashCode: amount + currency (they must use the SAME fields).
     //  - toString format: "10.50 TRY"
+    @Override
+    public boolean equals(Object o) {
+        if(this == o) return true;
+        if(!(o instanceof Money other)) return false;
+        return amount.equals(other.amount) && currency.equals(other.currency);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(amount, currency);
+    }
+
+    @Override
+    public String toString() {
+        return amount.toPlainString() + " " + currency;
+    }
+
 }
