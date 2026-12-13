@@ -5,6 +5,9 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
+
+import static java.util.stream.Collectors.counting;
 
 /**
  * Week 2 — Stream API kata.
@@ -25,43 +28,28 @@ public final class StreamKata {
 
     // ---------- Part 1: filter / map / sorted / limit / reduce ----------
 
-    /**
-     * 1. Products that are in stock ({@code stock > 0}), in their original order.
-     * <p>TS hint: {@code products.filter(p => p.stock > 0)}
-     */
+
     public static List<Product> inStock(List<Product> products) {
         return products.stream().filter(p -> p.stock()> 0).toList();
     }
 
-    /**
-     * 2. All product names, sorted alphabetically.
-     * <p>TS hint: {@code products.map(p => p.name).sort()}
-     */
     public static List<String> namesSorted(List<Product> products) {
         return products.stream().map(Product::name).sorted().toList();
     }
 
-    /**
-     * 3. The 3 most expensive products, most expensive first.
-     * <p>Hint: look at {@code Comparator.comparing(...)} and {@code .reversed()}.
-     */
     public static List<Product> top3MostExpensive(List<Product> products) {
         return products.stream().sorted(Comparator.comparing(Product::price).reversed()).limit(3).toList();
     }
 
-    /**
-     * 4. Total stock value: sum of {@code price * stock} for every product.
-     * <p>BigDecimal is immutable: {@code a.add(b)} returns a new object.
-     */
     public static BigDecimal totalStockValue(List<Product> products) {
-        throw new UnsupportedOperationException("TODO: kata 4");
+        return products.stream()
+                .map(p -> p.price().multiply(BigDecimal.valueOf(p.stock())))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
-    /**
-     * 5. Average rating of all products. Returns {@code 0.0} for an empty list.
-     */
+
     public static double averageRating(List<Product> products) {
-        throw new UnsupportedOperationException("TODO: kata 5");
+        return products.stream().mapToDouble(Product::rating).average().orElse(0.0);
     }
 
     /**
@@ -69,20 +57,26 @@ public final class StreamKata {
      * Empty Optional if there is none.
      */
     public static Optional<Product> cheapestInStock(List<Product> products, String category) {
-        throw new UnsupportedOperationException("TODO: kata 6");
+        return products
+                .stream()
+                .filter(p -> p.category().equals(category) && p.stock() >0)
+                .min(Comparator.comparing(Product::price));
     }
 
     // ---------- Part 2: Collectors ----------
 
     /** 7. Number of products per category. */
     public static Map<String, Long> countByCategory(List<Product> products) {
-        throw new UnsupportedOperationException("TODO: kata 7");
+        return products
+                .stream()
+                .collect(Collectors.groupingBy(Product::category, Collectors.counting()));
     }
 
     /** 8. Products grouped by category (original order inside each group). */
     public static Map<String, List<Product>> groupByCategory(List<Product> products) {
-        throw new UnsupportedOperationException("TODO: kata 8");
-    }
+        return products
+                .stream()
+                .collect(Collectors.groupingBy(Product::category));    }
 
     /** 9. The most expensive product of each category. */
     public static Map<String, Product> mostExpensiveByCategory(List<Product> products) {
