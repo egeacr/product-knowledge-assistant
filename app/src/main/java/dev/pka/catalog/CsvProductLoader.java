@@ -2,6 +2,7 @@ package dev.pka.catalog;
 
 import dev.pka.product.Category;
 import dev.pka.product.Product;
+import org.springframework.stereotype.Component;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -37,6 +38,7 @@ import java.util.List;
  *
  * <p>Tests: {@code CsvProductLoaderTest}.
  */
+@Component
 public class CsvProductLoader {
 
     public List<Product> load(InputStream input) {

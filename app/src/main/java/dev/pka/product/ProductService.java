@@ -1,5 +1,7 @@
 package dev.pka.product;
 
+import org.springframework.stereotype.Service;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -14,6 +16,7 @@ import java.util.Optional;
  *
  * <p>Tests: {@code ProductServiceTest}.
  */
+@Service
 public class ProductService {
 
     private final ProductRepository repository;

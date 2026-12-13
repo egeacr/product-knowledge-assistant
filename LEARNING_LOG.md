@@ -97,3 +97,14 @@ Singleton = uygulamada o sınıftan **tek bir nesne** var ve tüm istekler onu *
   ```
 - **Kural:** Service alanlarında sadece `final` bağımlılıklar olur (ör. `repository`).
   Değişen veri metot parametresi ya da lokal değişken olarak dolaşır.
+
+### `split(";", -1)`: neden `-1`?
+Normalde `split` **sondaki boş parçaları siler.** `-1` ile hepsi korunur.
+```java
+"a;b;".split(";")       // [a, b]       → 2 parça (sondaki boş parça silindi!)
+"a;b;".split(";", -1)   // [a, b, ""]   → 3 parça (boş parça korundu)
+```
+**Neden önemli?** CSV'de son kolon (açıklama) boşsa `-1` olmadan satır 6 kolon sayılır
+ve geçerli bir satır yanlışlıkla "expected 7 columns but got 6" hatası alır.
+
+**Kural:** CSV gibi sabit kolon sayılı veriyi bölerken `split(ayraç, -1)` kullan.

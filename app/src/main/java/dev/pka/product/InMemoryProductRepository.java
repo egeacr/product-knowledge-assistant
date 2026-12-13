@@ -1,5 +1,7 @@
 package dev.pka.product;
 
+import org.springframework.stereotype.Repository;
+
 import java.util.*;
 
 /**
@@ -9,6 +11,7 @@ import java.util.*;
  * <p>Question for week 3: Spring will create ONE instance of this class and share it between all
  * HTTP requests (singleton). Is your implementation safe when two requests use it at the same time?
  */
+@Repository
 public class InMemoryProductRepository implements ProductRepository {
 
     private final Map<String, Product> products = new LinkedHashMap<>();
