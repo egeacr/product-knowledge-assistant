@@ -84,6 +84,7 @@ class CartTest {
         assertThatThrownBy(() -> cart.remove("A")).isInstanceOf(NoSuchElementException.class);
     }
 
+
     @Test
     @DisplayName("total = subtotal + standard shipping (free from 500)")
     void totalWithStandardShipping() {
@@ -122,5 +123,18 @@ class CartTest {
         assertThat(cart.status()).isEqualTo(CartStatus.CHECKED_OUT);
         assertThatThrownBy(() -> cart.add("B", tl("10"), 1)).isInstanceOf(IllegalStateException.class);
         assertThatThrownBy(cart::checkout).isInstanceOf(IllegalStateException.class);
+    }
+
+    @Test
+    @DisplayName("remove fails after checkout")
+    void removeAfterCheckoutFails() {
+        Cart cart = new Cart(new StandardShipping());
+        cart.add("A", tl("10"), 1);
+
+        cart.checkout();
+
+        assertThatThrownBy(() -> cart.remove("A")).isInstanceOf(IllegalStateException.class);
+
+
     }
 }

@@ -108,3 +108,84 @@ Normalde `split` **sondaki boş parçaları siler.** `-1` ile hepsi korunur.
 ve geçerli bir satır yanlışlıkla "expected 7 columns but got 6" hatası alır.
 
 **Kural:** CSV gibi sabit kolon sayılı veriyi bölerken `split(ayraç, -1)` kullan.
+
+---
+
+## Hafta 1 sınavı — tekrar notları (kısa ve net)
+
+### 1. equals / hashCode
+**Kural:** equals ile eşitse → hashCode da aynı olmalı.
+
+**Benzetme:** HashSet bir **dolap**, hashCode **çekmece numarası**.
+1. Set önce hashCode'a bakar → nesneyi o çekmeceye koyar.
+2. Sonra sadece o çekmecenin içinde equals ile "aynısı var mı?" diye bakar.
+3. hashCode yazmazsan → aynı iki Money **farklı çekmecelere** gider → Set ikisini de alır → `size() = 2` ❌
+
+**Money vs Product:**
+- **Money** → değeriyle tanınır → 10 TL = 10 TL → **tüm alanlara** bak.
+- **Product** → kimliğiyle tanınır → fiyatı değişse de aynı ürün → **sadece id'ye** bak.
+
+> Değeriyle tanınan → tüm alanlar. Kimliğiyle tanınan → id.
+
+### 2. Immutability
+**4 kural:**
+1. Sınıf `final`
+2. Alanlar `private final`
+3. Setter yok, değiştiren metot **yeni nesne** döner
+4. İçinde List/Map varsa **kopyasını** ver
+
+**Spring ilişkisi:** Bean tek bir nesne, **herkes aynı anda** kullanıyor.
+İçinde değişen veri varsa istekler birbirini **ezer**. Değişmiyorsa → güvenli (thread-safe).
+
+> Herkesin aynı anda kullandığı şey değişmemeli.
+
+### 3. Interface + Dependency Injection
+**DI = ihtiyacın olanı kendin yapma, dışarıdan al.**
+
+**Benzetme:** Cart bir **araba**, ShippingPolicy **lastik**.
+- `new StandardShipping()` içeride → lastik **kaynaklı**, değiştiremezsin.
+- Constructor'dan → lastik **takılıp çıkarılır**: standart, ekspres, testte sahte lastik.
+
+Elle: `new Cart(new ExpressShipping())` → bu da DI.
+Spring: `@Service` koyarsın → takma işini **Spring yapar**.
+
+> Kendin yaratma, dışarıdan iste.
+
+### 4. Generics
+`Repository<T extends Identifiable<ID>, ID>` → **"T ne olursa olsun, yeter ki id'si olsun."**
+- Bir kez yaz → User, Product, Order... hepsiyle çalışsın.
+- `extends Identifiable` → `entity.id()` yazabilmemizi garanti eder.
+
+**`List<Integer>` neden `List<Number>` değil?**
+**Benzetme:** "Sadece elma" sepetini "meyve sepeti" diye kabul etseydik, birisi içine **armut** koyabilirdi.
+Java bu yüzden izin vermez.
+
+**PECS:** İçinden **okuyorsan** → `? extends`. İçine **yazıyorsan** → `? super`.
+
+> Elma bir meyvedir, ama elma sepeti meyve sepeti değildir.
+
+### 5. Exceptions
+| | Checked | Unchecked |
+|---|---|---|
+| Örnek | `IOException` | `IllegalArgumentException` |
+| Derleyici | **Zorlar:** catch et ya da `throws` yaz | Zorlamaz |
+| Türediği yer | `Exception` | `RuntimeException` |
+
+**Neden IOException'ı sardık?** Checked olduğu için çağıran **herkesi** uğraştırırdı.
+Unchecked `CatalogLoadException`'a sardık → kimse zorlanmaz + mesaja satır numarası ekledik.
+
+**Neden cause (`e`) verdik?** Asıl hata kaybolmasın:
+```
+CatalogLoadException: Line 5 ...     ← ne yapıyorduk
+Caused by: NumberFormatException     ← gerçekte ne oldu
+```
+
+> Sar ama asıl hatayı içine koy.
+
+---
+
+## Hafta 1 retro (13 Ara)
+- **İyi giden:** Spring tarafı iyi oturdu (DI, bean'ler, constructor injection).
+- **Zorlanan (sınavdan):** Exceptions (checked/unchecked) ve generics. Kod yazıldı ama teori geride kaldı.
+- **Hafta 2'de değişecek:** Önce kısa teori. Daha interaktif ilerleyelim: hazır kodu kopyalamak yerine
+  önemli kısımları ben yazayım, Claude iskeleti ve yönü versin.

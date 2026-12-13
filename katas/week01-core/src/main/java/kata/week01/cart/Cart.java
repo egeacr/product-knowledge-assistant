@@ -4,23 +4,10 @@ import java.util.*;
 
 import kata.week01.money.Money;
 
-/**
- * Part 2 — A shopping cart (works in TRY only).
- *
- * <p>Design hints:
- * <ul>
- *   <li>The shipping policy comes in through the constructor (constructor injection, by hand).</li>
- *   <li>Each line needs a unit price AND a quantity per SKU. Consider a {@code private static} nested class
- *       for a line, stored in a Map keyed by SKU.</li>
- *   <li>Lines must keep insertion order. Which Map implementation does that?</li>
- *   <li>Never hand out your internal collection: callers must not be able to modify the cart through {@link #lines()}.</li>
- * </ul>
- *
- * <p>Tests: {@code CartTest}.
- */
+
 public class Cart {
 
-    // TODO: fields (shipping policy, lines, status)
+
     private static final class Line {
     private final Money unitPrice;
     private int quantity;
@@ -43,17 +30,9 @@ public class Cart {
         return status;
     }
 
-    /**
-     * Adds a product line. If the SKU is already in the cart, the quantities are merged.
-     * <ul>
-     *   <li>quantity &lt;= 0 → {@link IllegalArgumentException}</li>
-     *   <li>cart is already checked out → {@link IllegalStateException}</li>
-     * </ul>
-     */
+
     public void add(String sku, Money unitPrice, int quantity) {
-        if( status != CartStatus.OPEN) {
-            throw new IllegalStateException("Cart is already checked out");
-        }
+        requireOpen();
         if( quantity <= 0) {
             throw new IllegalArgumentException("Quantity must be positive");
         }
@@ -66,8 +45,8 @@ public class Cart {
         }
     }
 
-    /** Removes the whole line. Unknown SKU → {@link java.util.NoSuchElementException}. */
     public void remove(String sku) {
+        requireOpen();
         if(lines.remove(sku) == null) {
             throw new NoSuchElementException("SKU not in cart: " + sku);
         }
@@ -108,13 +87,18 @@ public class Cart {
      * Empty cart, or already checked out → {@link IllegalStateException}.
      */
     public void checkout() {
-        if(status != CartStatus.OPEN){
-            throw new IllegalStateException("Cart is already checked out");
-        }
+        requireOpen();
         if(lines.isEmpty()) {
             throw new IllegalStateException("Cannot check out an empty cart");
         }
         status = CartStatus.CHECKED_OUT;
+    }
+
+
+    public void requireOpen() {
+        if(status != CartStatus.OPEN) {
+            throw new IllegalStateException("Cart is already checked out");
+        }
     }
 
 

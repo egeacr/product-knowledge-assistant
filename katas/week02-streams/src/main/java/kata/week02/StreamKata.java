@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Week 1 — Stream API kata.
+ * Week 2 — Stream API kata.
  *
  * <p>Rules:
  * <ul>

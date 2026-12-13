@@ -190,8 +190,8 @@ product-knowledge-assistant/
 ## İlerleme tablosu
 | Hafta | Konu | Kata | Sınav | Must | Should | ADR | Durum |
 |---|---|---|---|---|---|---|---|
-| 1 | Java Core I + domain katmanı | ☐ | ☐ | ☐ | ☐ | – | ⏳ |
-| 2 | Java Core II + REST + ilk LLM | ☐ | ☐ | ☐ | ☐ | ☐ | |
+| 1 | Java Core I + domain katmanı | ☑ 26/26 | 🟡 kısmen (tekrar: LEARNING_LOG) | ☑ 17/17 | ☑ T1.6 | – | ✅ 13 Ara |
+| 2 | Java Core II + REST + ilk LLM | ☐ | ☐ | ☐ | ☐ | ☐ | ⏳ |
 | 3 | Spring + LangChain4j derinleşme | ☐ | ☐ | ☐ | ☐ | ☐ | |
 | 4 | Veri + RAG 1 + eval baseline | ☐ | ☐ | ☐ | ☐ | ☐ | |
 | 5 | Langfuse + OTel | ☐ | ☐ | ☐ | ☐ | ☐ | |
