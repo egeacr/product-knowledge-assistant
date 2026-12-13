@@ -1,7 +1,6 @@
 package kata.week01.repository;
 
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 /**
  * Part 3 — In-memory implementation of {@link Repository}.
@@ -17,40 +16,46 @@ import java.util.Optional;
  */
 public class InMemoryRepository<T extends Identifiable<ID>, ID> implements Repository<T, ID> {
 
-    // TODO: storage field
+    private final Map<ID, T> storage = new LinkedHashMap<>();
 
     @Override
     public T save(T entity) {
-        throw new UnsupportedOperationException("TODO: save");
+        Objects.requireNonNull(entity);
+        storage.put(entity.id(), entity);
+        return entity;
     }
 
     @Override
     public Optional<T> findById(ID id) {
-        throw new UnsupportedOperationException("TODO: findById");
+        return Optional.ofNullable(storage.get(id));
     }
 
     @Override
     public T getById(ID id) {
-        throw new UnsupportedOperationException("TODO: getById");
+        Optional<T> entity = findById(id);
+        if (entity.isEmpty()) {
+            throw new EntityNotFoundException(id);
+        }
+        return entity.get();
     }
 
     @Override
     public List<T> findAll() {
-        throw new UnsupportedOperationException("TODO: findAll");
+        return List.copyOf(storage.values());
     }
 
     @Override
     public boolean existsById(ID id) {
-        throw new UnsupportedOperationException("TODO: existsById");
+        return storage.containsKey(id);
     }
 
     @Override
     public void deleteById(ID id) {
-        throw new UnsupportedOperationException("TODO: deleteById");
+        storage.remove(id);
     }
 
     @Override
     public long count() {
-        throw new UnsupportedOperationException("TODO: count");
+        return storage.size();
     }
 }

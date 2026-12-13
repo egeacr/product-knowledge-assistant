@@ -4,7 +4,6 @@ package kata.week01.repository;
 public class EntityNotFoundException extends RuntimeException {
 
     public EntityNotFoundException(Object id) {
-        // TODO: the test expects exactly: "Entity not found: 99"
-        super("TODO");
+        super("Entity not found: " + id);
     }
 }
