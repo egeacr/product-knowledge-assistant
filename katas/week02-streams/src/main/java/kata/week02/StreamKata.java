@@ -8,6 +8,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import static java.util.stream.Collectors.counting;
+import static java.util.stream.Collectors.joining;
 
 /**
  * Week 2 — Stream API kata.
@@ -110,12 +111,9 @@ public final class StreamKata {
                 .anyMatch(p -> p.category().equals(category) && p.stock() == 0);
     }
 
-    /**
-     * 12. Split products by price: {@code true} → price &gt;= threshold, {@code false} → price &lt; threshold.
-     * <p>Careful: compare BigDecimals with {@code compareTo}, not {@code equals}.
-     */
     public static Map<Boolean, List<Product>> partitionByPrice(List<Product> products, BigDecimal threshold) {
-        throw new UnsupportedOperationException("TODO: kata 12");
+        return products.stream()
+                .collect(Collectors.partitioningBy(p -> p.price().compareTo(threshold) >= 0));
     }
 
     /**
@@ -123,14 +121,17 @@ public final class StreamKata {
      * Returns an empty string if the category has no products.
      */
     public static String joinedNames(List<Product> products, String category) {
-        throw new UnsupportedOperationException("TODO: kata 13");
+        return products.stream()
+                .filter(p -> p.category().equals(category)).map(Product::name).sorted().collect(joining(", "));
     }
 
     /**
      * 14. Average price per category, as double.
      */
     public static Map<String, Double> averagePriceByCategory(List<Product> products) {
-        throw new UnsupportedOperationException("TODO: kata 14");
+        return products
+                .stream()
+                .collect(Collectors.groupingBy(Product::category, Collectors.averagingDouble(p-> p.price().doubleValue())));
     }
 
     /**
@@ -139,6 +140,6 @@ public final class StreamKata {
      * <p>This is exactly what a {@code GET /products?page=1&size=3} endpoint does.
      */
     public static List<Product> page(List<Product> products, int page, int size) {
-        throw new UnsupportedOperationException("TODO: kata 15");
+        return products.stream().sorted(Comparator.comparing(Product::price)).skip(page*size).limit(size).toList();
     }
 }
