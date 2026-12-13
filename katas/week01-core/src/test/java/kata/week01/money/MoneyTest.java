@@ -96,4 +96,6 @@ class MoneyTest {
         assertThatThrownBy(() -> Money.of("1", "TRY").compareTo(Money.of("1", "EUR")))
                 .isInstanceOf(CurrencyMismatchException.class);
     }
+
+
 }

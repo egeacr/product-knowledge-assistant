@@ -41,6 +41,9 @@ public class Cart {
             lines.put(sku, new Line(unitPrice, quantity));
         }
         else {
+            if(!existing.unitPrice.equals(unitPrice)){
+                throw new IllegalArgumentException();
+            }
             existing.quantity += quantity;
         }
     }

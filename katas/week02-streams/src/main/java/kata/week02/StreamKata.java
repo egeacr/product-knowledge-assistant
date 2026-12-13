@@ -1,6 +1,7 @@
 package kata.week02;
 
 import java.math.BigDecimal;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -29,7 +30,7 @@ public final class StreamKata {
      * <p>TS hint: {@code products.filter(p => p.stock > 0)}
      */
     public static List<Product> inStock(List<Product> products) {
-        throw new UnsupportedOperationException("TODO: kata 1");
+        return products.stream().filter(p -> p.stock()> 0).toList();
     }
 
     /**
@@ -37,7 +38,7 @@ public final class StreamKata {
      * <p>TS hint: {@code products.map(p => p.name).sort()}
      */
     public static List<String> namesSorted(List<Product> products) {
-        throw new UnsupportedOperationException("TODO: kata 2");
+        return products.stream().map(Product::name).sorted().toList();
     }
 
     /**
@@ -45,7 +46,7 @@ public final class StreamKata {
      * <p>Hint: look at {@code Comparator.comparing(...)} and {@code .reversed()}.
      */
     public static List<Product> top3MostExpensive(List<Product> products) {
-        throw new UnsupportedOperationException("TODO: kata 3");
+        return products.stream().sorted(Comparator.comparing(Product::price).reversed()).limit(3).toList();
     }
 
     /**

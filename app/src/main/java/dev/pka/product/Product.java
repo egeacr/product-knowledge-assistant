@@ -3,21 +3,10 @@ package dev.pka.product;
 import java.math.BigDecimal;
 import java.util.Objects;
 
-/**
- * TODO (T1.2): A product in the catalog. An ENTITY: two products are equal when their ids are equal,
- * even if the price or stock changed. (Compare: Money in the kata is a value object.)
- *
- * <p>Why a normal class and not a record? A record's equals compares ALL fields, which is wrong for an entity.
- * You will decide this properly in week 2 (ADR-0001).
- *
- * <p>Why {@code getName()} and not {@code name()}? JavaBean naming. Jackson (JSON) and many Spring features
- * find properties through getters named {@code getX()} / {@code isX()} on normal classes.
- *
- * <p>Tests: {@code ProductTest}.
- */
+
 public final class Product {
 
-    // TODO: private final fields: id, name, category, price, stock, rating, description
+
     private final String id;
     private final String name;
     private final Category category;

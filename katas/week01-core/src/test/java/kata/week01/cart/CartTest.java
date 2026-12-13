@@ -50,6 +50,15 @@ class CartTest {
     }
 
     @Test
+    @DisplayName("unit prices must be equal for same product")
+    void addSameSkuWithDifferentPriceFails(){
+        Cart cart = new Cart(new StandardShipping());
+        cart.add("A", tl("100.00"), 1);
+
+        assertThatThrownBy(() -> cart.add("A", tl("200.00"), 1)).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
     @DisplayName("quantity must be positive")
     void rejectsNonPositiveQuantity() {
         Cart cart = new Cart(new StandardShipping());
