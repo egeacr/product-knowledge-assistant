@@ -1,6 +1,7 @@
 package kata.week01.generics;
 
 import java.util.Collection;
+import java.util.NoSuchElementException;
 
 /**
  * Part 3 (Could) — Wildcards and PECS: "Producer Extends, Consumer Super".
@@ -16,16 +17,22 @@ public final class GenericUtils {
     private GenericUtils() {
     }
 
-    /**
-     * Largest element according to its natural ordering. Empty collection → {@link java.util.NoSuchElementException}.
-     * <p>Why {@code Comparable<? super T>} and not just {@code Comparable<T>}? Ask yourself, then ask Claude.
-     */
     public static <T extends Comparable<? super T>> T maxOf(Collection<? extends T> items) {
-        throw new UnsupportedOperationException("TODO: maxOf");
+        if (items.isEmpty()) {
+            throw new NoSuchElementException("Collection is empty");
+        }
+        T max = null;
+        for (T item : items) {
+            if (max == null || item.compareTo(max) > 0) {
+                max = item;
+            }
+        }
+        return max;
     }
 
-    /** Adds every element of source to target. */
     public static <T> void copyAll(Collection<? extends T> source, Collection<? super T> target) {
-        throw new UnsupportedOperationException("TODO: copyAll");
+        for (T item : source) {
+            target.add(item);
+        }
     }
 }
