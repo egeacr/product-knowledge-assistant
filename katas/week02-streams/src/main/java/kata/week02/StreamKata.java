@@ -30,7 +30,7 @@ public final class StreamKata {
 
 
     public static List<Product> inStock(List<Product> products) {
-        return products.stream().filter(p -> p.stock()> 0).toList();
+        return products.stream().filter(p -> p.stock() > 0).toList();
     }
 
     public static List<String> namesSorted(List<Product> products) {
@@ -59,38 +59,55 @@ public final class StreamKata {
     public static Optional<Product> cheapestInStock(List<Product> products, String category) {
         return products
                 .stream()
-                .filter(p -> p.category().equals(category) && p.stock() >0)
+                .filter(p -> p.category().equals(category) && p.stock() > 0)
                 .min(Comparator.comparing(Product::price));
     }
 
     // ---------- Part 2: Collectors ----------
 
-    /** 7. Number of products per category. */
+    /**
+     * 7. Number of products per category.
+     */
     public static Map<String, Long> countByCategory(List<Product> products) {
         return products
                 .stream()
                 .collect(Collectors.groupingBy(Product::category, Collectors.counting()));
     }
 
-    /** 8. Products grouped by category (original order inside each group). */
+    /**
+     * 8. Products grouped by category (original order inside each group).
+     */
     public static Map<String, List<Product>> groupByCategory(List<Product> products) {
         return products
                 .stream()
-                .collect(Collectors.groupingBy(Product::category));    }
+                .collect(Collectors.groupingBy(Product::category));
+    }
 
-    /** 9. The most expensive product of each category. */
+    /**
+     * 9. The most expensive product of each category.
+     */
     public static Map<String, Product> mostExpensiveByCategory(List<Product> products) {
-        throw new UnsupportedOperationException("TODO: kata 9");
+        return products
+                .stream()
+                .collect(
+                        Collectors
+                                .toMap(Product::category, p -> p, (a, b) -> a.price().compareTo(b.price()) >= 0 ? a : b));
     }
 
-    /** 10. All tags of all products: no duplicates, sorted alphabetically. */
+    /**
+     * 10. All tags of all products: no duplicates, sorted alphabetically.
+     */
     public static List<String> allTags(List<Product> products) {
-        throw new UnsupportedOperationException("TODO: kata 10");
+        return products.stream().flatMap(p -> p.tags().stream()).distinct().sorted().toList();
     }
 
-    /** 11. Is there any out-of-stock product in the given category? */
+    /**
+     * 11. Is there any out-of-stock product in the given category?
+     */
     public static boolean hasOutOfStock(List<Product> products, String category) {
-        throw new UnsupportedOperationException("TODO: kata 11");
+        return products
+                .stream()
+                .anyMatch(p -> p.category().equals(category) && p.stock() == 0);
     }
 
     /**
@@ -109,7 +126,9 @@ public final class StreamKata {
         throw new UnsupportedOperationException("TODO: kata 13");
     }
 
-    /** 14. Average price per category, as double. */
+    /**
+     * 14. Average price per category, as double.
+     */
     public static Map<String, Double> averagePriceByCategory(List<Product> products) {
         throw new UnsupportedOperationException("TODO: kata 14");
     }

@@ -3,7 +3,7 @@ package kata.week02.discount;
 import java.math.BigDecimal;
 
 /**
- * Week 1 — records, sealed interfaces and pattern matching for switch.
+ * Week 2 — records, sealed interfaces and pattern matching for switch.
  *
  * <p>Rule: use a {@code switch} expression with patterns ({@code case Discount.Percentage(var p) -> ...}),
  * no {@code if/instanceof} chains and no {@code default} branch.
