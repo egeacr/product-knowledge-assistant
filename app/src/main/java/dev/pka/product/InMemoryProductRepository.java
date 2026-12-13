@@ -1,8 +1,6 @@
 package dev.pka.product;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 /**
  * TODO (T1.3): In-memory implementation of {@link ProductRepository}.
@@ -13,25 +11,28 @@ import java.util.Optional;
  */
 public class InMemoryProductRepository implements ProductRepository {
 
-    // TODO: storage field (insertion order must be kept)
+    private final Map<String, Product> products = new LinkedHashMap<>();
 
     @Override
-    public void saveAll(Collection<Product> products) {
-        throw new UnsupportedOperationException("TODO: T1.3");
+    public void saveAll(Collection<Product> newProducts) {
+        for(Product product: newProducts) {
+            products.put(product.getId(), product);
+        }
+
     }
 
     @Override
     public List<Product> findAll() {
-        throw new UnsupportedOperationException("TODO: T1.3");
+        return List.copyOf(products.values());
     }
 
     @Override
     public Optional<Product> findById(String id) {
-        throw new UnsupportedOperationException("TODO: T1.3");
+        return Optional.ofNullable(products.get(id));
     }
 
     @Override
     public int count() {
-        throw new UnsupportedOperationException("TODO: T1.3");
+        return products.size();
     }
 }

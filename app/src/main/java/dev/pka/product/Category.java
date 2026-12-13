@@ -16,6 +16,13 @@ public enum Category {
      * Hint: {@code values()} gives all constants. Why not just call {@code valueOf}? Try it with "sports".
      */
     public static Category fromString(String value) {
-        throw new UnsupportedOperationException("TODO: T1.2 Category.fromString");
+        if(value != null) {
+            for(Category category: values()){
+                if(category.name().equalsIgnoreCase(value.trim())){
+                    return category;
+                }
+            }
+        }
+        throw new IllegalArgumentException("Unknown category: " + value);
     }
 }
