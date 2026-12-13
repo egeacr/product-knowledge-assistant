@@ -7,15 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-/**
- * TODO (T1.3): Business logic for the catalog.
- *
- * <p>The repository comes in through the constructor (constructor injection). Keep it in a
- * {@code private final} field. This week: use loops, no streams. In week 2 you will refactor to streams
- * and the tests will tell you if you broke anything.
- *
- * <p>Tests: {@code ProductServiceTest}.
- */
+
 @Service
 public class ProductService {
 
