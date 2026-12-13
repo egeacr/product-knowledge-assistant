@@ -18,7 +18,7 @@ Tarihler sadece en geç bitiş. Öne geçmek serbest.
 ### Java
 - [x] W2-01 **M** Stream kata 1–8 (filter, map, sorted, reduce, Optional, groupingBy, counting)
 - [x] W2-02 **M** Stream kata 9–11 (toMap, flatMap, anyMatch)
-- [ ] W2-03 **M** Stream kata 12–15 (partitioningBy, joining, averagingDouble, skip/limit)
+- [x] W2-03 **M** Stream kata 12–15 (partitioningBy, joining, averagingDouble, skip/limit)
 - [ ] W2-04 **M** Discount kata (record, compact constructor, sealed interface, switch pattern matching)
 - [ ] W2-05 **M** 🔁 Telafi: interface vs abstract, List/Set türleri (brief Oturum 2)
 - [ ] W2-06 **M** Ders 02: annotation, reflection, dynamic proxy + 🔁 telafi (type erasure, access, exception hiyerarşisi)
