@@ -33,6 +33,7 @@ public final class GenericUtils {
     public static <T> void copyAll(Collection<? extends T> source, Collection<? super T> target) {
         for (T item : source) {
             target.add(item);
+
         }
     }
 }
