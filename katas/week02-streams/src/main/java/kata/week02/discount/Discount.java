@@ -15,7 +15,9 @@ public sealed interface Discount {
     /** e.g. {@code new Percentage(20)} = 20% off. */
     record Percentage(int percent) implements Discount {
         public Percentage {
-            // TODO (discount kata): throw IllegalArgumentException if percent is not between 0 and 100 (inclusive).
+            if(percent < 0 || percent > 100) {
+                throw new IllegalArgumentException();
+            }
         }
     }
 

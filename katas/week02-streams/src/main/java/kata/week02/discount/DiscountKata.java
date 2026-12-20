@@ -1,6 +1,7 @@
 package kata.week02.discount;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 /**
  * Week 2 — records, sealed interfaces and pattern matching for switch.
@@ -23,7 +24,11 @@ public final class DiscountKata {
      * </ul>
      */
     public static BigDecimal apply(BigDecimal price, Discount discount) {
-        throw new UnsupportedOperationException("TODO: discount kata - apply");
+        return switch (discount) {
+            case Discount.Percentage(var percent) -> price.multiply(BigDecimal.valueOf(100-percent)).divide(BigDecimal.valueOf(100), 2, RoundingMode.HALF_UP);
+            case Discount.Fixed (var amount) -> price.subtract(amount).max(BigDecimal.ZERO);
+            case Discount.None() -> price;
+        };
     }
 
     /**
@@ -34,6 +39,9 @@ public final class DiscountKata {
      * <p>Hint: {@code BigDecimal.toPlainString()}.
      */
     public static String describe(Discount discount) {
-        throw new UnsupportedOperationException("TODO: discount kata - describe");
-    }
+        return switch (discount) {
+            case Discount.Percentage(var percent) -> percent + "% off";
+            case Discount.Fixed (var amount) -> (amount.toPlainString() + " TL off") ;
+            case Discount.None() -> "no discount";
+        };    }
 }
