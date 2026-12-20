@@ -19,7 +19,7 @@ Tarihler sadece en geç bitiş. Öne geçmek serbest.
 - [x] W2-01 **M** Stream kata 1–8 (filter, map, sorted, reduce, Optional, groupingBy, counting)
 - [x] W2-02 **M** Stream kata 9–11 (toMap, flatMap, anyMatch)
 - [x] W2-03 **M** Stream kata 12–15 (partitioningBy, joining, averagingDouble, skip/limit)
-- [ ] W2-04 **M** Discount kata (record, compact constructor, sealed interface, switch pattern matching)
+- [x] W2-04 **M** Discount kata (record, compact constructor, sealed interface, switch pattern matching)
 - [ ] W2-05 **M** 🔁 Telafi: interface vs abstract, List/Set türleri (brief Oturum 2)
 - [ ] W2-06 **M** Ders 02: annotation, reflection, dynamic proxy + 🔁 telafi (type erasure, access, exception hiyerarşisi)
 - [ ] W2-07 **M** ProxyDemo'yu çalıştır, 3 deneyi yap
@@ -27,7 +27,7 @@ Tarihler sadece en geç bitiş. Öne geçmek serbest.
 ### Proje
 - [x] W2-09 **M** Ollama kur + model indir (llama3.2)
 - [ ] W2-10 **M** 🔁 Telafi: JVM, classpath, Maven lifecycle → `java -jar` ile çalıştır
-- [ ] W2-11 **M** T2.1 Stream refactor: ProductService + CsvProductLoader, `orElseThrow` (R5)
+- [x] W2-11 **M** T2.1 Stream refactor: ProductService + CsvProductLoader, `orElseThrow` (R5)
 - [ ] W2-12 **M** T2.2 REST API: `ProductResponse` record, `?q=&category=`, `/products/{id}`, 404
 - [ ] W2-13 **S** T2.3 Controller testi: `@WebMvcTest` + MockMvc
 - [ ] W2-14 **M** T2.4 LangChain4j + Ollama: `ShopAssistant` + `POST /chat`
