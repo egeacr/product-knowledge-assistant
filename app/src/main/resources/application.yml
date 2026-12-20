@@ -15,3 +15,14 @@ management:
 pka:
   catalog:
     location: classpath:catalog/products.csv
+
+# LangChain4j + local Ollama (week 2). Start the Ollama app first: http://localhost:11434
+langchain4j:
+  ollama:
+    chat-model:
+      base-url: http://localhost:11434
+      model-name: llama3.2
+      temperature: 0.2
+      timeout: PT60S
+      log-requests: true
+      log-responses: true

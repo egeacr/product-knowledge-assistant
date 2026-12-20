@@ -324,3 +324,30 @@ Büyük projelerde `from` yerine **MapStruct** (çeviri kodunu otomatik üretir)
 (veritabanından direkt DTO çekmek) kullanılır. Ama mantık aynı: **entity içeride kalır, dışarıya DTO gider.**
 
 > Entity depoda kalır, müşteriye etiket gider. `from` etiketi basar.
+
+### AI Service: interface yaz, gerisini LangChain4j yapsın
+```java
+@AiService
+public interface ShopAssistant {
+    @SystemMessage("You are an e-commerce assistant...")
+    String chat(String message);
+}
+```
+Bu interface'in **implementasyonunu kimse yazmıyor.** LangChain4j açılışta onu kendisi üretiyor (dynamic proxy).
+`assistant.chat("Merhaba")` çağrılınca arkada olanlar:
+```
+1. Prompt'u kur:  [system: persona] + [user: "Merhaba"]
+2. JSON'a çevir, Ollama'ya HTTP isteği at
+3. Cevabı oku, String olarak döndür
+```
+
+**Neden önemli?**
+- **Sen sadece "ne istediğini" yazıyorsun.** HTTP, JSON, prompt formatı LangChain4j'de. Kodun kısa ve okunur kalır.
+- **Model değiştirmek = config değiştirmek.** Ollama → OpenAI → Claude geçişinde interface ve controller değişmez,
+  sadece `application.yml` ve bağımlılık değişir. Interface + DI fikrinin aynısı (Cart ↔ ShippingPolicy).
+- **Test edilebilir.** Controller testinde `ShopAssistant`'ı `@MockitoBean` ile mock'larsın, gerçek LLM'e gitmezsin.
+- **Spring'in kendisi de böyle çalışır.** Spring Data JPA'da da sadece `interface ProductRepository extends JpaRepository`
+  yazarsın, implementasyonu Spring üretir. Aynı sihir: **proxy** (Ders 02).
+- **İşteki asistan muhtemelen tam olarak bu yapıyla yazılmış.** Ekip kodunda `@AiService` / `AiServices.builder(...)` göreceksin.
+
+> Interface = ne istiyorum. Proxy = nasıl yapılır. LangChain4j proxy'yi senin yerine yazar.

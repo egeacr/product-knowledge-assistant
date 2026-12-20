@@ -21,6 +21,8 @@
 
     <properties>
         <java.version>25</java.version>
+        <!-- LangChain4j Spring integration. The boot4 starters target Spring Boot 4.x; the core lib is 1.25.0. -->
+        <langchain4j-spring.version>1.25.0-beta35</langchain4j-spring.version>
     </properties>
 
     <dependencies>
@@ -38,6 +40,19 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- LangChain4j: AI Services (@AiService, @SystemMessage) auto-configuration for Spring Boot 4 -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-spring-boot4-starter</artifactId>
+            <version>${langchain4j-spring.version}</version>
+        </dependency>
+        <!-- LangChain4j: Ollama chat model bean, configured from application.yml (langchain4j.ollama.*) -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-ollama-spring-boot4-starter</artifactId>
+            <version>${langchain4j-spring.version}</version>
         </dependency>
 
         <!-- Test: JUnit 5, AssertJ, Mockito, Spring test support -->

@@ -29,8 +29,8 @@ Tarihler sadece en geç bitiş. Öne geçmek serbest.
 - [ ] W2-10 **M** 🔁 Telafi: JVM, classpath, Maven lifecycle → `java -jar` ile çalıştır
 - [x] W2-11 **M** T2.1 Stream refactor: ProductService + CsvProductLoader, `orElseThrow` (R5)
 - [x] W2-12 **M** T2.2 REST API: `ProductResponse` record, `?q=&category=`, `/products/{id}`, 404
-- [ ] W2-13 **S** T2.3 Controller testi: `@WebMvcTest` + MockMvc
-- [ ] W2-14 **M** T2.4 LangChain4j + Ollama: `ShopAssistant` + `POST /chat`
+- [x] W2-13 **S** T2.3 Controller testi: `@WebMvcTest` + MockMvc
+- [x] W2-14 **M** T2.4 LangChain4j + Ollama: `ShopAssistant` + `POST /chat`
 - [ ] W2-15 **S** T2.5 "İlkel RAG" `POST /ask` (text block prompt + tüm katalog)
 - [ ] W2-16 **C** T2.6 Virtual threads deneyi
 - [ ] W2-17 **M** ADR-0001: Product record mı class mı? (İngilizce)
