@@ -189,3 +189,138 @@ Caused by: NumberFormatException     ← gerçekte ne oldu
 - **Zorlanan (sınavdan):** Exceptions (checked/unchecked) ve generics. Kod yazıldı ama teori geride kaldı.
 - **Hafta 2'de değişecek:** Önce kısa teori. Daha interaktif ilerleyelim: hazır kodu kopyalamak yerine
   önemli kısımları ben yazayım, Claude iskeleti ve yönü versin.
+
+---
+
+## Hafta 2
+
+### Stream kopya kağıdı
+Örnek liste: Çadır (sports, 1000, stok 2) · Mat (sports, 200, stok 0) · Kulaklık (electronics, 500, stok 3)
+
+Stream = **boru hattı**: kaynak → ara işlemler → sonuç.
+```java
+products.stream()     // kaynak
+    .filter(...)      // ara işlem (0 veya daha fazla)
+    .toList();        // sonuç (tek). Bu olmazsa hiçbir şey çalışmaz
+```
+
+**Ara işlemler** (yine stream döner):
+| İşlem | Ne yapar | Örnek | Sonuç |
+|---|---|---|---|
+| `filter` | şartı sağlayanları tutar | `.filter(p -> p.stock() > 0)` | Çadır, Kulaklık |
+| `map` | her elemanı başka şeye çevirir | `.map(Product::name)` | "Çadır", "Mat", "Kulaklık" |
+| `sorted` | sıralar | `.sorted(Comparator.comparing(Product::price))` | Mat, Kulaklık, Çadır |
+| `.reversed()` | sıralamayı ters çevirir | `comparing(Product::price).reversed()` | Çadır, Kulaklık, Mat |
+| `limit` / `skip` | ilk n'i al / ilk n'i atla | `.skip(page * size).limit(size)` | sayfalama |
+| `flatMap` | liste içindeki listeleri düzleştirir | `.flatMap(p -> p.tags().stream())` | tüm etiketler |
+| `distinct` | tekrarları siler | | |
+
+**Sonuç işlemleri** (stream biter):
+| İşlem | Ne döner | Örnek |
+|---|---|---|
+| `toList()` | liste | |
+| `count()` | sayı | |
+| `min` / `max` | **Optional** (liste boş olabilir) | `.min(Comparator.comparing(Product::price))` |
+| `anyMatch` / `allMatch` / `noneMatch` | boolean | `.anyMatch(p -> p.stock() == 0)` → true |
+| `reduce` | tek değer | `.reduce(BigDecimal.ZERO, BigDecimal::add)` → toplam |
+| `mapToDouble(...).average()` | OptionalDouble | `.orElse(0.0)` ile aç |
+
+**`collect(Collectors.xxx)`: sonuç Map ya da metin olacaksa**
+| Collector | Sonuç |
+|---|---|
+| `groupingBy(Product::category)` | sports → [Çadır, Mat] |
+| `groupingBy(Product::category, counting())` | sports → 2 |
+| `groupingBy(Product::category, averagingDouble(...))` | sports → 600.0 |
+| `toMap(anahtar, değer, (a, b) -> kazanan)` | her anahtara **tek** değer. 3. parametre çakışma kuralı |
+| `partitioningBy(p -> p.stock() > 0)` | true → [...], false → [...] |
+| `joining(", ")` | "Çadır, Mat" |
+
+**Sık yaptığım hatalar:**
+- `counting()`'i `groupingBy`'ın parantezinin **dışına** yazmak → derlenmez.
+- BigDecimal'de `>` kullanmak → `compareTo(...) > 0` olmalı.
+- `skip(page)` yazmak → doğrusu `skip(page * size)`.
+
+**Ne zaman stream kullanmamalı?** Döngü durum taşıyorsa (sayaç, satır numarası, try/catch). `CsvProductLoader` bu yüzden döngüyle kaldı.
+
+> filter = ele, map = dönüştür, collect = topla.
+
+### Method reference: `Product::isInStock`
+**Evet, `isInStock` bir metot.** `::` ile o metodu **çağırmıyorsun**, **gösteriyorsun**: "her ürün için bu metodu sen çağır."
+```java
+.filter(p -> p.isInStock())     // lambda
+.filter(Product::isInStock)     // aynısı, kısa hali
+```
+**Kural:** Lambda sadece `x -> x.birMetot()` yapıyorsa → `Tip::birMetot` yaz.
+
+| Lambda | Method reference |
+|---|---|
+| `p -> p.getPrice()` | `Product::getPrice` |
+| `p -> p.isInStock()` | `Product::isInStock` |
+| `(a, b) -> a.add(b)` | `BigDecimal::add` |
+| `p -> ProductResponse.from(p)` | `ProductResponse::from` |
+
+Parantez yok: `Product::isInStock()` **yanlış**. Parantez "şimdi çağır" demek.
+
+> `::` = "bu metodu sen çağır" diye adres vermek.
+
+### Enum karşılaştırması: `==` kullan
+```java
+product.getCategory() == category        // ✅ tercih
+product.getCategory().equals(category)   // çalışır ama
+```
+- Enum'un her değerinden **tek bir nesne** var (`Category.SPORTS` bir tane). Aynı nesne mi diye sormak için `==` yeter.
+- `==` **null'da patlamaz**. `null.equals(...)` NPE atar.
+- `==` **yanlış tipi derlemez**: `category == "SPORTS"` kırmızı olur, `equals` ise sessizce false döner.
+
+> Enum → `==`. String, BigDecimal, Money gibi değer nesneleri → `equals`.
+
+### DTO ve `from`: entity'yi müşteriye açmamak
+**Benzetme:** `Product` = depodaki ürünün tam kartı (stok, açıklama, ileride maliyet).
+`ProductResponse` = müşteriye gösterilen **etiket**. `from` = kartı okuyup etiketi basan **makine**.
+
+```java
+public record ProductResponse(String id, String name, Category category,
+                              BigDecimal price, boolean inStock, double rating) {
+
+    static ProductResponse from(Product product) {     // kart girer
+        return new ProductResponse(                   // etiket çıkar
+                product.getId(),
+                product.getName(),
+                product.getCategory(),
+                product.getPrice(),
+                product.isInStock(),                  // stok sayısı değil, sadece var/yok
+                product.getRating());
+    }
+}
+```
+
+**Neden `static`?** Elinde henüz bir etiket yok, onu üretiyorsun. Bu yüzden metot nesneye değil sınıfa ait:
+`ProductResponse.from(product)`. `Money.of(...)` ile aynı fikir (static factory).
+
+**Kullanımı:**
+```java
+ProductResponse.from(product)                    // tek ürün
+products.stream().map(ProductResponse::from)     // liste: her ürün için from'u çağır
+```
+
+**Controller'da iki iş, iki yer:**
+```
+1. SEÇ   → List<Product> products = ...        (hangi ürünler?)
+2. ÇEVİR → .map(ProductResponse::from)         (her birini etikete çevir)
+```
+`map`'in içine seçme işi girmez. Sadece "bir ürünü nasıl çeviririm?" sorusunun cevabı girer.
+
+**Neden uğraşıyoruz?**
+- Product'a yeni bir iç alan eklenince (ör. `costPrice`) müşteriye **sızmaz**.
+- API'nin JSON şekli entity'ye bağlı kalmaz. Entity değişir, sözleşme değişmez.
+
+**Spring Data JPA'da da aynı (Hafta 4):** Repository `@Entity Product` döner, sen yine `from` ile DTO'ya çevirirsin.
+JPA'da bu daha da önemli:
+- Entity'deki ilişkiler (ör. `Product ↔ Category`) JSON'da **sonsuz döngüye** girebilir.
+- Lazy alanlar controller'da okununca `LazyInitializationException` atabilir.
+- Veritabanı şeman API'ye sızar.
+
+Büyük projelerde `from` yerine **MapStruct** (çeviri kodunu otomatik üretir) ya da JPA **projection**
+(veritabanından direkt DTO çekmek) kullanılır. Ama mantık aynı: **entity içeride kalır, dışarıya DTO gider.**
+
+> Entity depoda kalır, müşteriye etiket gider. `from` etiketi basar.
