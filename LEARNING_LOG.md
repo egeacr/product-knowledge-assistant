@@ -351,3 +351,29 @@ Bu interface'in **implementasyonunu kimse yazmıyor.** LangChain4j açılışta 
 - **İşteki asistan muhtemelen tam olarak bu yapıyla yazılmış.** Ekip kodunda `@AiService` / `AiServices.builder(...)` göreceksin.
 
 > Interface = ne istiyorum. Proxy = nasıl yapılır. LangChain4j proxy'yi senin yerine yazar.
+
+### Katmanlar: Controller ince, iş Service'te
+**Benzetme:** Controller = restoranın **garsonu**. Siparişi alır, tabağı getirir. Yemeği **mutfak** (Service) yapar.
+
+| Katman | İşi | Örnek |
+|---|---|---|
+| Controller | **HTTP**: JSON al, doğrula, JSON ver | `AskController`: `ChatRequest` → `ChatResponse` |
+| Service | **İş mantığı**: kararlar, hesaplar, akış | `AskService`: kataloğu metne çevir, modele sor |
+| Repository | **Veri**: sakla, getir | `ProductRepository` |
+
+```java
+// Controller: sadece HTTP ile iş arasında köprü
+@PostMapping("/ask")
+public ChatResponse ask(@RequestBody ChatRequest request) {
+    return new ChatResponse(askService.ask(request.message()));
+}
+```
+
+**Neden iş mantığı controller'da olmaz?**
+- **Tekrar kullanım:** Yarın aynı işi bir Slack botu, zamanlanmış bir görev ya da başka bir endpoint de yapmak isterse
+  service'i çağırır. Controller'a bağlı kalmaz.
+- **Test:** Service'i HTTP olmadan, düz unit test ile test edersin (`ProductServiceTest` gibi). Controller testinde
+  service'i mock'larsın (`ProductControllerTest` gibi). Her katman kendi testine sahip.
+- **Okunurluk:** Controller'a bakan "hangi URL ne yapıyor"u, service'e bakan "iş nasıl yapılıyor"u görür.
+
+> Garson sipariş alır, mutfak pişirir. Controller HTTP konuşur, service iş yapar.
