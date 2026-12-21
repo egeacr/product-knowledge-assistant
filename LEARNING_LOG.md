@@ -377,3 +377,54 @@ public ChatResponse ask(@RequestBody ChatRequest request) {
 - **Okunurluk:** Controller'a bakan "hangi URL ne yapıyor"u, service'e bakan "iş nasıl yapılıyor"u görür.
 
 > Garson sipariş alır, mutfak pişirir. Controller HTTP konuşur, service iş yapar.
+
+### İlkel RAG'in sınırı: 100.000 ürün olsaydı?
+Bugün `/ask` tüm kataloğu (16 ürün) prompt'a koydu ve hallucination azaldı. 100.000 üründe 4 şey kırılır:
+
+| Sorun | Ne olur | Bugünkü sayılarla |
+|---|---|---|
+| **Context window** | Modelin bir seferde okuyabileceği token sınırı var. Katalog **sığmaz** | 1 satır ≈ 30 token → 100.000 ürün ≈ 3 milyon token. llama3.2 sınırı 128.000 |
+| **Maliyet** | Ücretli modelde her soruda tüm katalog için para ödenir | 3M token × $3 / 1M ≈ **soru başına 9 $** |
+| **Gecikme** | Model cevaplamadan önce tüm prompt'u okumak zorunda | Prompt 6.000 kat uzar |
+| **Alakasız bilgi (gürültü)** | Model alakasız ürünlere takılır, yanlış ürün seçer, ortadaki bilgiyi kaçırır ("lost in the middle") | 16 üründe bile kamp sorusuna **Dumbbells** önerdi |
+
+**Çözüm = gerçek RAG (Hafta 4):** Tüm kataloğu değil, sadece **soruyla ilgili 5 ürünü** getir.
+```
+soru → embedding (soruyu sayı vektörüne çevir) → vektör DB'de en benzer 5 ürünü bul → sadece onları prompt'a koy
+```
+Bu dört sorunun dördünü birden çözer: daha az token = sığar, ucuz, hızlı, gürültüsüz.
+
+**Eval bağlantısı:** "Getirilen 5 ürün doğru mu?" ayrı bir soru. DeepEval'de **contextual precision / recall** metrikleri
+bunu ölçer. RAG'de iki şeyi ayrı ölçersin: **retrieval** (doğru bilgiyi getirdi mi?) ve **generation** (getirileni doğru kullandı mı?).
+
+**Gözlem:** `/chat` 1,66 sn, `/ask` 0,46 sn sürdü. Uzun prompt'a rağmen `/ask` daha hızlı, çünkü süreyi asıl
+**cevabın uzunluğu** belirliyor. Model prompt'u hızlı okur ama cevabı kelime kelime üretir. `/chat` daha uzun cevap verdi.
+
+> Her şeyi gönderme, ilgili olanı gönder. RAG = doğru 5 ürünü bulma sanatı.
+
+### Interface vs abstract class
+- **Interface = sözleşme.** "Bu metotlar olmalı", nasıl yapılacağını söylemez. Alan tutmaz. Bir sınıf **birden fazla** interface'i implement eder.
+- **Abstract class = yarım şablon.** Ortak alan + ortak kod içerir. Sadece **bir** tanesinden `extends` edilir.
+
+Projede hep interface: `ShippingPolicy`, `ProductRepository`, `ShopAssistant`.
+`ShopAssistant` interface **olmak zorunda**: Java'nın dynamic proxy'si sadece interface'leri implement edebilir.
+
+> Önce interface. Ortak **alan** gerekirse abstract class.
+
+### List ve Set türleri
+| Tür | Tekrar | Sıra | Ne zaman |
+|---|---|---|---|
+| `ArrayList` | ✅ var | ekleme sırası | varsayılan liste |
+| `HashSet` | ❌ yok | **garanti yok** | sadece "var mı?" önemliyse, en hızlı |
+| `LinkedHashSet` | ❌ yok | ekleme sırası | tekrarsız + sıra korunsun (ör. sepetteki SKU'lar) |
+| `TreeSet` | ❌ yok | sıralı (alfabetik / küçükten büyüğe) | sıralı olsun |
+
+**Tuzak:** JShell'de 5 isimle HashSet ve LinkedHashSet **aynı sırayı** verdi, ama bu tesadüf.
+8 isimle denediğimde HashSet sırayı karıştırdı:
+```
+HashSet:       [Tent, Headphones, Mat, Dumbbells, Watch, Bag, Shoes, Lamp]
+LinkedHashSet: [Tent, Mat, Bag, Shoes, Headphones, Watch, Lamp, Dumbbells]
+```
+Bir testte bu tesadüfe güvenirsen test bazen geçer, bazen kırılır (**flaky test**).
+
+> Sıra önemliyse "çalışıyor" yetmez, **garanti** gerekir: LinkedHashSet veya TreeSet.

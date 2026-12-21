@@ -20,9 +20,9 @@ Tarihler sadece en geç bitiş. Öne geçmek serbest.
 - [x] W2-02 **M** Stream kata 9–11 (toMap, flatMap, anyMatch)
 - [x] W2-03 **M** Stream kata 12–15 (partitioningBy, joining, averagingDouble, skip/limit)
 - [x] W2-04 **M** Discount kata (record, compact constructor, sealed interface, switch pattern matching)
-- [ ] W2-05 **M** 🔁 Telafi: interface vs abstract, List/Set türleri (brief Oturum 2)
-- [ ] W2-06 **M** Ders 02: annotation, reflection, dynamic proxy + 🔁 telafi (type erasure, access, exception hiyerarşisi)
-- [ ] W2-07 **M** ProxyDemo'yu çalıştır, 3 deneyi yap
+- [x] W2-05 **M** 🔁 Telafi: interface vs abstract, List/Set türleri (brief Oturum 2)
+- [x] W2-06 **M** Ders 02: annotation, reflection, dynamic proxy + 🔁 telafi (type erasure, access, exception hiyerarşisi)
+- [x] W2-07 **M** ProxyDemo'yu çalıştır, 3 deneyi yap
 - [ ] W2-08 **M** Hafta 2 sınavı (7 soru)
 ### Proje
 - [x] W2-09 **M** Ollama kur + model indir (llama3.2)
@@ -31,7 +31,7 @@ Tarihler sadece en geç bitiş. Öne geçmek serbest.
 - [x] W2-12 **M** T2.2 REST API: `ProductResponse` record, `?q=&category=`, `/products/{id}`, 404
 - [x] W2-13 **S** T2.3 Controller testi: `@WebMvcTest` + MockMvc
 - [x] W2-14 **M** T2.4 LangChain4j + Ollama: `ShopAssistant` + `POST /chat`
-- [ ] W2-15 **S** T2.5 "İlkel RAG" `POST /ask` (text block prompt + tüm katalog)
+- [x] W2-15 **S** T2.5 "İlkel RAG" `POST /ask` (text block prompt + tüm katalog)
 - [ ] W2-16 **C** T2.6 Virtual threads deneyi
 - [ ] W2-17 **M** ADR-0001: Product record mı class mı? (İngilizce)
 - [ ] W2-18 **M** Retro: LEARNING_LOG, java-core-map Bölüm 7–11, ROADMAP tablosu, push
