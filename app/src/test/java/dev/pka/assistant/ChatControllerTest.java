@@ -54,6 +54,18 @@ class ChatControllerTest {
     }
 
     @Test
+    @DisplayName("exactly 1000 characters is accepted")
+    void maxLengthMessageIsAccepted() throws Exception {
+        String longMessage = "a".repeat(1000);
+
+        mockMvc.perform(post("/chat")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"message\": \"" + longMessage + "\"}"))
+                .andExpect(status().isOk());
+
+    }
+
+    @Test
     @DisplayName("malformed JSON → 400, not 500")
     void malformedJsonIsBadRequest() throws Exception {
         mockMvc.perform(post("/chat")
