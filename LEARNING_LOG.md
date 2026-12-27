@@ -486,3 +486,32 @@ Optional<Product> findById(String id);      // imza: "bulamayabilirim"
 - **Liste yerine** → `Optional<List<...>>` değil, **boş liste** dön.
 
 > Optional sadece **dönüş tipi** için: "bulamayabilirim" diye dürüstçe söylemek.
+
+## Hafta 3
+
+### T3 annotation'ları: kim ne iş yapıyor?
+**Benzetme:** Kurallar = kapıdaki tabela ("boş giremezsin"). `@Valid` / `@Validated` = tabelayı okuyan **görevli**.
+Görevli yoksa tabela asılı durur ama herkes girer.
+
+**1. Kurallar (tabela)**
+| Annotation | Sorduğu soru | Nereye konur |
+|---|---|---|
+| `@NotNull` | Var mı? | Her tipe |
+| `@NotBlank` | Var mı ve boşluk dışında karakter içeriyor mu? | Sadece metne |
+| `@Size(max = 1000)` | Uzunluğu sınırda mı? | Metin, liste, map (null'ı **geçirir**) |
+
+**2. Kuralları çalıştıranlar (görevli)**
+| Annotation | Nerede kullandım | Ne yapar |
+|---|---|---|
+| `@Valid` | Controller'da `@RequestBody` yanında | Gelen isteği kontrol et → hata varsa 400 |
+| `@Valid` | `PkaProperties`'te `Catalog`'un önünde | Nesnenin **içindeki** kurallara da bak |
+| `@Validated` | `PkaProperties`'in üstünde | Ayarları açılışta kontrol et → hata varsa uygulama açılmaz |
+
+**3. Diğerleri**
+- `@ConfigurationProperties("pka")`: `application.yml`'daki `pka` ayarlarını record'a doldurur.
+- `@RestControllerAdvice`: tüm controller'ların ortak şikayet masası.
+- `@ExceptionHandler(X.class)`: X hatası gelirse bu metot cevap verir. En özel eşleşme kazanır.
+
+**Düştüğüm hata:** `@NotBlank Catalog catalog` yazdım. Derlendi ama açılışta patladı, çünkü `Catalog` metin değil, nesne.
+
+> Nesneye `@NotNull`, metne `@NotBlank`. Kuralı yazmak yetmez, `@Valid` onu çalıştırır.

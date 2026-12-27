@@ -7,9 +7,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Component;
 
+import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 
@@ -18,7 +20,6 @@ import java.util.List;
 public class CatalogInitializer implements ApplicationRunner {
 
     private static final Logger log = LoggerFactory.getLogger(CatalogInitializer.class);
-    private static final String CATALOG_PATH = "/catalog/products.csv";
 
     private final CsvProductLoader loader;
     private final ProductRepository repository;
@@ -47,12 +48,21 @@ public class CatalogInitializer implements ApplicationRunner {
      */
     @Override
     public void run(ApplicationArguments args) {
-        InputStream input = getClass().getResourceAsStream(CATALOG_PATH);
-        if(input == null) {
-            throw new CatalogLoadException("Catalog not found: " + CATALOG_PATH);
+        String location = properties.catalog().location();
+        Resource resource = resourceLoader.getResource(location);
+
+        if (!resource.exists()) {
+            throw new CatalogLoadException("Catalog not found: " + location);
+
         }
-        List<Product> products = loader.load(input);
-        repository.saveAll(products);
-        log.info("Loaded {} products into the catalog", repository.count());
+
+        try (InputStream input = resource.getInputStream()) {
+            List<Product> products = loader.load(input);
+            repository.saveAll(products);
+            log.info("Loaded {} products into the catalog", repository.count());
+
+        } catch (IOException e) {
+            throw new CatalogLoadException("Cannot read catalog: " + location, e);
+        }
     }
 }

@@ -40,7 +40,7 @@ Tarihler sadece en geç bitiş. Öne geçmek serbest.
 Brief: `docs/briefs/week-03.md` · Dersler: `docs/lessons/03-*`, `04-*` · Başlangıç: 46 testin 20'si kırmızı
 - [ ] W3-01 **M** Hafta 2 kapanışı: ADR-0001 + retro (W2-17, W2-18)
 - [x] W3-02 **M** T3.1 Validation + `@RestControllerAdvice` + `ProblemDetail` (5 test)
-- [ ] W3-03 **M** T3.2 `@ConfigurationProperties` + `@Validated` + `ResourceLoader` (5 test) · *Should:* dev profili
+- [x] W3-03 **M** T3.2 `@ConfigurationProperties` + `@Validated` + `ResourceLoader` (5 test) · *Should:* dev profili
 - [ ] W3-04 **M** T3.3 Thread-safe repository, seçimin gerekçesi javadoc'ta (7 test)
 - [ ] W3-05 **M** Hafta 3 sınavı (7 soru)
 - [ ] W3-06 **M** T3.4 Structured output `/recommend` + LLM çıktısını doğrulama (5 test)

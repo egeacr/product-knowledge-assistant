@@ -1,6 +1,10 @@
 package dev.pka.config;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.validation.annotation.Validated;
 
 /**
  * Our own settings from application.yml, bound to a record (week 3, T3.2).
@@ -23,8 +27,11 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * Test: {@code PkaPropertiesTest}.
  */
 @ConfigurationProperties("pka")
-public record PkaProperties(Catalog catalog) {
+@Validated
+public record PkaProperties(@NotNull @Valid Catalog catalog) {
 
-    public record Catalog(String location) {
+    public record Catalog(
+            @NotBlank
+            String location) {
     }
 }
