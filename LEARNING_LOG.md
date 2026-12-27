@@ -515,3 +515,25 @@ Görevli yoksa tabela asılı durur ama herkes girer.
 **Düştüğüm hata:** `@NotBlank Catalog catalog` yazdım. Derlendi ama açılışta patladı, çünkü `Catalog` metin değil, nesne.
 
 > Nesneye `@NotNull`, metne `@NotBlank`. Kuralı yazmak yetmez, `@Valid` onu çalıştırır.
+
+### Format hatası ve içerik hatası: `/recommend` prompt deneyi
+**Benzetme:** Format = formun eksiksiz doldurulması. İçerik = forma yazılanın doğru olması.
+
+| Hata | Örnek | Kim yakalar? |
+|---|---|---|
+| Format | Katalogda olmayan ürün, yanlış fiyat | Kod (`filter`, `map`) + unit test |
+| İçerik | Drone sorusuna çadır önermek | Eval |
+
+**Deney (llama3.2, soru başına 5 deneme):** Aynı soruları üç farklı son kuralla sordum.
+| Son kural | Drone (doğrusu boş) | Kamp | Evde spor | Kahve |
+|---|---|---|---|---|
+| "directly match, yoksa boş dön" | boş ✅ | boş ❌ | boş ❌ | çoğunlukla boş ❌ |
+| "hiç ilgili ürün yoksa boş dön" | boş ✅ | boş ❌ | boş ❌ | boş ❌ |
+| "**özel bir ürün** sorulur ve yoksa boş dön" | boş ✅ | çadır, tulum + ağırlık ⚠️ | ayakkabı + çadır, tulum ❌ | lamba, 1/5 espresso ❌ |
+
+**Ne öğrendim?**
+1. "Boş liste dön" talimatı küçük modele çok baskın geliyor. Koşulu dar yazmak gerekiyor.
+2. Bir soruyu düzelten prompt başka soruyu bozabilir → her değişiklikte **aynı soru seti**.
+3. En iyi kural bile kahve sorusunu çözmedi. Sıradaki çözüm prompt değil: daha iyi model ya da gerçek retrieval (Hafta 4).
+
+> Kod ürünün **var** olduğunu bilir, **uygun** olduğunu bilmez. Onu eval ölçer.

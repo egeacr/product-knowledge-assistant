@@ -5,6 +5,7 @@ import dev.pka.product.ProductService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
@@ -17,11 +18,15 @@ public class AskService {
         this.productAdvisor = productAdvisor;
     }
 
-    public String ask(String question) {
+    private String catalogText() {
         String catalog = productService.findAll().stream()
                 .map(AskService::toLine)
                 .collect(Collectors.joining("\n"));
-        return productAdvisor.ask(catalog, question);
+        return catalog;
+    }
+
+    public String ask(String question) {
+        return productAdvisor.ask(catalogText(), question);
     }
 
     private static String toLine(Product p) {
@@ -48,6 +53,25 @@ public class AskService {
      * Test: {@code AskServiceTest}.
      */
     public List<Recommendation> recommend(String question) {
-        throw new UnsupportedOperationException("TODO (T3.4): recommend");
+        Recommendations answer = productAdvisor.recommend(catalogText(), question);
+        if(answer == null || answer.items() == null) {
+            return List.of();
+        }
+        Map<String, Product> byId = productService.findAll().stream()
+                .collect(Collectors.toMap(Product::getId, p -> p));
+
+        return answer.items().stream()
+                .filter(item -> byId.containsKey(item.productId()))
+                .map(item -> toRecommendation(item, byId.get(item.productId())))
+                .limit(3)
+                .toList();
+    }
+
+    private static Recommendation toRecommendation(Recommendation item, Product product) {
+        return new Recommendation(
+                product.getId(),
+                product.getName(),
+                product.getPrice(),
+                item.reason());
     }
 }

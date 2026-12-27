@@ -41,9 +41,9 @@ Brief: `docs/briefs/week-03.md` · Dersler: `docs/lessons/03-*`, `04-*` · Başl
 - [ ] W3-01 **M** Hafta 2 kapanışı: ADR-0001 + retro (W2-17, W2-18)
 - [x] W3-02 **M** T3.1 Validation + `@RestControllerAdvice` + `ProblemDetail` (5 test)
 - [x] W3-03 **M** T3.2 `@ConfigurationProperties` + `@Validated` + `ResourceLoader` (5 test) · *Should:* dev profili
-- [ ] W3-04 **M** T3.3 Thread-safe repository, seçimin gerekçesi javadoc'ta (7 test)
+- [x] W3-04 **M** T3.3 Thread-safe repository, seçimin gerekçesi javadoc'ta (7 test)
 - [ ] W3-05 **M** Hafta 3 sınavı (7 soru)
-- [ ] W3-06 **M** T3.4 Structured output `/recommend` + LLM çıktısını doğrulama (5 test)
+- [x] W3-06 **M** T3.4 Structured output `/recommend` + LLM çıktısını doğrulama (5 test)
 - [ ] W3-07 **M** T3.5 ChatMemory + `@MemoryId` + explicit wiring tuzağı (3 test)
 - [ ] W3-08 **M** T3.6 `AskEndpointTest`'i sen yaz + ADR-0002: LLM kodu nasıl test edilir?
 - [ ] W3-09 **S** T3.7 İş köprüsü: ekip kodunda controller → LLM akış diyagramı

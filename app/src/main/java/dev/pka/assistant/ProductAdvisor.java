@@ -25,18 +25,19 @@ public interface ProductAdvisor {
             """)
     String ask(@V("catalog") String catalog, @V("question") String question);
 
-    /**
-     * Structured output (week 3, T3.4): the return type is a record, not a String.
-     * TODO (T3.4): write the system message rules (only catalog products, max 3, short reason,
-     * use the exact productId from the catalog).
-     */
+
     @SystemMessage("""
-            TODO (T3.4): write the rules here.
+            When giving recommendation use products which are ONLY exist in the catalog.
+                                                                 Give recommendation with MAXIMUM 3 product.
+                                                                 Cannot change productId value which exists in product catalog.
+                                                                 Generate a brief reasoning using the user's language.
+                                                                 Recommend products that are useful for the user's need or activity. Fewer than 3 is fine.
+                                                                 If the user asks for a specific product that is not in the catalog, return an empty list.
             """)
     @UserMessage("""
             Product catalog:
             {{catalog}}
-
+            
             Question: {{question}}
             """)
     Recommendations recommend(@V("catalog") String catalog, @V("question") String question);
