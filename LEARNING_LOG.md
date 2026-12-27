@@ -537,3 +537,33 @@ Görevli yoksa tabela asılı durur ama herkes girer.
 3. En iyi kural bile kahve sorusunu çözmedi. Sıradaki çözüm prompt değil: daha iyi model ya da gerçek retrieval (Hafta 4).
 
 > Kod ürünün **var** olduğunu bilir, **uygun** olduğunu bilmez. Onu eval ölçer.
+
+### `@Service` ve `@Bean`: Spring'e nesne vermenin iki yolu
+**Benzetme:** Spring = depo. `@Service` = "bu tarifle ürünü **sen üret**, sakla". `@Bean` = "ürünü **ben hazırladım**, sen sakla".
+
+| | `@Service` / `@Component` | `@Bean` |
+|---|---|---|
+| Nereye yazılır? | Kendi **sınıfımın** üstüne | `@Configuration` sınıfındaki bir **metodun** üstüne |
+| Nesneyi kim oluşturur? | Spring, constructor'ı çağırarak | Ben, metodun içinde |
+| Ne zaman? | Sınıfı ben yazdım | Sınıf kütüphanenin ya da özel ayar gerekiyor |
+| Projemde | `AskService`, `ProductService` | `chatMemoryProvider()` |
+
+`MessageWindowChatMemory` LangChain4j'nin sınıfı. Dosyasını açıp üstüne `@Service` yazamam, ayrıca "10 mesaj" ayarını da vermem lazım. O yüzden `@Bean`.
+
+> Sınıf benimse `@Service`, kütüphaneninse `@Bean`. Sonuç aynı: ikisi de Spring'in sakladığı bir bean.
+
+### Sohbet hafızası: parçalar nasıl buluşuyor?
+**Açılışta (bir kez):** LangChain4j `@AiService`'in proxy'sini üretirken Spring'e sorar: "`ChatMemoryProvider` tipinde bean var mı?" Varsa takar. **Tipe göre** bulur, metodun adına göre değil.
+
+**Her istekte:**
+1. Controller `X-Session-Id` header'ını okur → `"ege-1"`
+2. Proxy, `@MemoryId` parametresini alır → "hangi defter?"
+3. Provider o kimliğin defterini verir (yoksa yeni açar)
+4. Proxy eski mesajları + yeni soruyu modele gönderir, cevabı deftere yazar
+
+| Parça | Görevi |
+|---|---|
+| `ChatMemoryProvider` | Defter dolabı: her kimliğe ayrı defter, son 10 mesaj |
+| `@MemoryId` | Defterin üstündeki isim |
+
+> Hatırlayan model değil, bizim uygulama. Model her seferinde defteri baştan okur.
