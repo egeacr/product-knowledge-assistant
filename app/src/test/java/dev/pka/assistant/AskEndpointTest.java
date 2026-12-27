@@ -12,7 +12,6 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.fail;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -46,18 +45,26 @@ class AskEndpointTest {
     @Test
     @DisplayName("the model receives the question and the catalog")
     void sendsQuestionAndCatalog() throws Exception {
-        fail("TODO (T3.6)");
+        ask("Do you sell tents?").andExpect(status().isOk());
+
+        assertThat(model.lastRequestText())
+                .contains("Do you sell tents?")
+                .contains("P011 | Camping Tent | SPORTS | 4200.00 TL");
     }
 
     @Test
     @DisplayName("the model's answer is returned to the client")
     void returnsModelAnswer() throws Exception {
-        fail("TODO (T3.6)");
+        ask("Do you sell tents?")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.answer").value("ok"));
     }
 
     @Test
     @DisplayName("blank message: 400 and the model is never called")
     void blankMessageNeverReachesModel() throws Exception {
-        fail("TODO (T3.6)");
+        ask("").andExpect(status().isBadRequest());
+
+        assertThat(model.requests).isEmpty();
     }
 }
