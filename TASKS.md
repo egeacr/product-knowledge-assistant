@@ -23,10 +23,10 @@ Tarihler sadece en geç bitiş. Öne geçmek serbest.
 - [x] W2-05 **M** 🔁 Telafi: interface vs abstract, List/Set türleri (brief Oturum 2)
 - [x] W2-06 **M** Ders 02: annotation, reflection, dynamic proxy + 🔁 telafi (type erasure, access, exception hiyerarşisi)
 - [x] W2-07 **M** ProxyDemo'yu çalıştır, 3 deneyi yap
-- [ ] W2-08 **M** Hafta 2 sınavı (7 soru)
+- [x] W2-08 **M** Hafta 2 sınavı (7 soru)
 ### Proje
 - [x] W2-09 **M** Ollama kur + model indir (llama3.2)
-- [ ] W2-10 **M** 🔁 Telafi: JVM, classpath, Maven lifecycle → `java -jar` ile çalıştır
+- [x] W2-10 **M** 🔁 Telafi: JVM, classpath, Maven lifecycle → `java -jar` ile çalıştır _(atlandı, özeti sohbette verildi)_
 - [x] W2-11 **M** T2.1 Stream refactor: ProductService + CsvProductLoader, `orElseThrow` (R5)
 - [x] W2-12 **M** T2.2 REST API: `ProductResponse` record, `?q=&category=`, `/products/{id}`, 404
 - [x] W2-13 **S** T2.3 Controller testi: `@WebMvcTest` + MockMvc
@@ -37,15 +37,18 @@ Tarihler sadece en geç bitiş. Öne geçmek serbest.
 - [ ] W2-18 **M** Retro: LEARNING_LOG, java-core-map Bölüm 7–11, ROADMAP tablosu, push
 
 ## Hafta 3 — Spring + LangChain4j derinleşme (en geç 27 Ara)
-*Detaylı görevler W2 bitince brief'le gelir.*
-- [ ] W3-01 Bean Validation (`@Valid`, `@NotBlank`) + `@ControllerAdvice` ile hata gövdesi
-- [ ] W3-02 `@ConfigurationProperties` + profiller (dev/test)
-- [ ] W3-03 Bean scope + singleton thread-safety (`InMemoryProductRepository`)
-- [ ] W3-04 Prompt template'leri + structured output (LLM'den record)
-- [ ] W3-05 ChatMemory (konuşma hafızası) + streaming (SSE)
-- [ ] W3-06 ChatModel mock'layarak test + ADR: LLM çağrıları nasıl test edilir?
-- [ ] W3-07 İş köprüsü: ekip kodunda controller → LLM akış diyagramı
-- [ ] W3-08 Sınav + retro
+Brief: `docs/briefs/week-03.md` · Dersler: `docs/lessons/03-*`, `04-*` · Başlangıç: 46 testin 20'si kırmızı
+- [ ] W3-01 **M** Hafta 2 kapanışı: ADR-0001 + retro (W2-17, W2-18)
+- [ ] W3-02 **M** T3.1 Validation + `@RestControllerAdvice` + `ProblemDetail` (5 test)
+- [ ] W3-03 **M** T3.2 `@ConfigurationProperties` + `@Validated` + `ResourceLoader` (5 test) · *Should:* dev profili
+- [ ] W3-04 **M** T3.3 Thread-safe repository, seçimin gerekçesi javadoc'ta (7 test)
+- [ ] W3-05 **M** Hafta 3 sınavı (7 soru)
+- [ ] W3-06 **M** T3.4 Structured output `/recommend` + LLM çıktısını doğrulama (5 test)
+- [ ] W3-07 **M** T3.5 ChatMemory + `@MemoryId` + explicit wiring tuzağı (3 test)
+- [ ] W3-08 **M** T3.6 `AskEndpointTest`'i sen yaz + ADR-0002: LLM kodu nasıl test edilir?
+- [ ] W3-09 **S** T3.7 İş köprüsü: ekip kodunda controller → LLM akış diyagramı
+- [ ] W3-10 **C** T3.8 Streaming (`TokenStream` + SSE)
+- [ ] W3-11 **M** Retro + ROADMAP tablosu
 
 ## Hafta 4 — Veri + RAG + eval baseline (en geç 3 Oca)
 - [ ] W4-01 SQL temelleri + PostgreSQL (docker-compose) + Flyway

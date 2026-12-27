@@ -428,3 +428,61 @@ LinkedHashSet: [Tent, Mat, Bag, Shoes, Headphones, Watch, Lamp, Dumbbells]
 Bir testte bu tesadüfe güvenirsen test bazen geçer, bazen kırılır (**flaky test**).
 
 > Sıra önemliyse "çalışıyor" yetmez, **garanti** gerekir: LinkedHashSet veya TreeSet.
+
+### Proxy: araya giren nesne (Ders 02)
+**Benzetme:** Proxy = sekreter. Patrona (asıl işe) giden her çağrıyı önce o karşılar, bir şey ekler, sonra iletir.
+
+```java
+ShopAssistant assistant = ...;          // implementasyonunu kimse yazmadı
+assistant.getClass().getName();         // → $Proxy0  (Java çalışma anında üretti)
+```
+
+**3 kural:**
+1. **Proxy sadece interface'leri implement edebilir** (Java'nın `Proxy.newProxyInstance`'ı). Bu yüzden
+   `ShopAssistant` abstract class olamaz, interface olmak zorunda.
+2. **Kendi üstünden geçen her çağrıyı yakalar, istisnasız.** `toString()` bile handler'a düşer.
+   ProxyDemo'da handler `args[0]`'ı aradı, `toString()`'in parametresi yoktu → `args == null` → NPE.
+   Gerçek framework'ler `method.getDeclaringClass() == Object.class` kontrolüyle bunu ayırır.
+3. **Üstünden geçmeyen çağrıyı göremez.** Meşhur bug:
+   ```java
+   public void placeOrder() { saveOrder(); }   // aynı sınıfın içinden çağrı → proxy'den geçmez
+   @Transactional public void saveOrder() {}   // transaction AÇILMAZ
+   ```
+
+**Nerede var?** `@AiService` (LangChain4j), `@Transactional`, `@Async`, Spring Data repository'leri.
+**Annotation tek başına bir şey yapmaz:** sadece etiket. Proxy onu reflection ile okuyup işi yapar.
+
+> Proxy kendi kapısından geçen herkesi görür, yan kapıdan geçeni hiç görmez.
+
+### Optional: "boş olabilir" demenin dürüst yolu
+**Benzetme:** Optional = bir **kutu**. İçinde ya bir ürün var ya da boş. Kutuyu açmadan önce bakmak zorundasın.
+
+**Problem:** Metot `null` dönerse çağıran bunu bilmez, kontrol etmeyi unutur → `NullPointerException`.
+```java
+Product p = repository.findById("P999");   // null dönebilir mi? İmzadan anlaşılmıyor
+p.getName();                                // 💥 NPE
+```
+**Çözüm:** Dönüş tipi "boş olabilir" diye **bağırır**. Derleyici seni kutuyu açmaya zorlar.
+```java
+Optional<Product> findById(String id);      // imza: "bulamayabilirim"
+```
+
+**Projede kullandıkların:**
+| Yer | Ne yaptın |
+|---|---|
+| `ProductRepository.findById` | Optional döner: ürün olmayabilir |
+| `ProductService.getById` | `.orElseThrow(() -> new ProductNotFoundException(id))` → boşsa exception |
+| `cheapestInStock` | `.min(...)` Optional döner: stokta ürün olmayabilir |
+| Kata 5 | `.average().orElse(0.0)` → boşsa varsayılan değer |
+
+**Kutuyu açma yolları:**
+- `orElseThrow(...)` → boşsa exception (ör. 404)
+- `orElse(x)` → boşsa varsayılan değer
+- `isPresent()` / `isEmpty()` → sadece bak
+
+**Nerede KULLANILMAZ?**
+- **Alan olarak** (`private Optional<String> name`) → alan null olmasın, constructor'da kontrol et.
+- **Parametre olarak** → overload ya da null kontrolü yeterli.
+- **Liste yerine** → `Optional<List<...>>` değil, **boş liste** dön.
+
+> Optional sadece **dönüş tipi** için: "bulamayabilirim" diye dürüstçe söylemek.

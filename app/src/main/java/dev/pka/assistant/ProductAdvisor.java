@@ -24,5 +24,20 @@ public interface ProductAdvisor {
             Question: {{question}}
             """)
     String ask(@V("catalog") String catalog, @V("question") String question);
-}
 
+    /**
+     * Structured output (week 3, T3.4): the return type is a record, not a String.
+     * TODO (T3.4): write the system message rules (only catalog products, max 3, short reason,
+     * use the exact productId from the catalog).
+     */
+    @SystemMessage("""
+            TODO (T3.4): write the rules here.
+            """)
+    @UserMessage("""
+            Product catalog:
+            {{catalog}}
+
+            Question: {{question}}
+            """)
+    Recommendations recommend(@V("catalog") String catalog, @V("question") String question);
+}

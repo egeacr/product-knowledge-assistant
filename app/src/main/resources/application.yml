@@ -24,5 +24,8 @@ langchain4j:
       model-name: llama3.2
       temperature: 0.2
       timeout: PT60S
+      # Structured output (T3.4): Ollama forces the answer to match the record's JSON schema.
+      # Without this, small models sometimes return broken JSON → OutputParsingException.
+      supported-capabilities: RESPONSE_FORMAT_JSON_SCHEMA
       log-requests: true
       log-responses: true
